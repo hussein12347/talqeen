@@ -1,0 +1,44 @@
+// lib/features/quran/data/models/error_bookmark_model.dart
+class ErrorBookmarkModel {
+  final int? id;
+  final int surahNumber;
+  final int verseNumber;
+  final int wordIndex;
+  final String wordText;
+  final String errorsData; 
+  final String createdAt;
+
+  ErrorBookmarkModel({
+    this.id,
+    required this.surahNumber,
+    required this.verseNumber,
+    required this.wordIndex,
+    required this.wordText,
+    required this.errorsData,
+    required this.createdAt,
+  });
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'surah_number': surahNumber,
+      'verse_number': verseNumber,
+      'word_index': wordIndex,
+      'word_text': wordText,
+      'errors_data': errorsData,
+      'created_at': createdAt,
+    };
+  }
+
+  factory ErrorBookmarkModel.fromMap(Map<String, dynamic> map) {
+    return ErrorBookmarkModel(
+      id: map['id'],
+      surahNumber: map['surah_number'],
+      verseNumber: map['verse_number'],
+      wordIndex: map['word_index'],
+      wordText: map['word_text'],
+      errorsData: map['errors_data'],
+      createdAt: map['created_at'],
+    );
+  }
+}
