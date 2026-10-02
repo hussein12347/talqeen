@@ -27,6 +27,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "action_added": MessageLookupByLibrary.simpleMessage("Added"),
         "action_changed": MessageLookupByLibrary.simpleMessage("Changed"),
         "action_skipped": MessageLookupByLibrary.simpleMessage("Skipped"),
+        "add_audio_recording":
+            MessageLookupByLibrary.simpleMessage("Add voice recording"),
         "add_bookmark": MessageLookupByLibrary.simpleMessage("Save Bookmark"),
         "add_note_optional":
             MessageLookupByLibrary.simpleMessage("Add a note (Optional)"),
@@ -34,6 +36,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "app_language": MessageLookupByLibrary.simpleMessage("App Language"),
         "app_name": MessageLookupByLibrary.simpleMessage("Talqeen"),
         "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
+        "audio_recording":
+            MessageLookupByLibrary.simpleMessage("Voice recording"),
         "auto_show_error_dialog":
             MessageLookupByLibrary.simpleMessage("Auto-show correction dialog"),
         "ayah": MessageLookupByLibrary.simpleMessage("Ayah"),
@@ -55,6 +59,9 @@ class MessageLookup extends MessageLookupByLibrary {
             "Check your internet connection"),
         "choose_bookmark_color":
             MessageLookupByLibrary.simpleMessage("Choose bookmark color:"),
+        "choose_color": MessageLookupByLibrary.simpleMessage("Choose Color"),
+        "choose_lesson_file":
+            MessageLookupByLibrary.simpleMessage("Choose lesson file"),
         "choose_primary_color":
             MessageLookupByLibrary.simpleMessage("Choose Primary Color"),
         "close": MessageLookupByLibrary.simpleMessage("Close"),
@@ -68,14 +75,23 @@ class MessageLookup extends MessageLookupByLibrary {
         "copy_verse": MessageLookupByLibrary.simpleMessage("Copy Verse"),
         "correct_pronunciation":
             MessageLookupByLibrary.simpleMessage("Correct"),
+        "create_and_share":
+            MessageLookupByLibrary.simpleMessage("Create & Share"),
+        "create_lesson_file":
+            MessageLookupByLibrary.simpleMessage("Create File"),
+        "cursor_tool": MessageLookupByLibrary.simpleMessage("Cursor"),
         "dark_mode": MessageLookupByLibrary.simpleMessage("Dark Mode"),
+        "default_save_location":
+            MessageLookupByLibrary.simpleMessage("App default folder"),
         "delete_bookmark":
             MessageLookupByLibrary.simpleMessage("Delete Bookmark"),
         "delete_error": MessageLookupByLibrary.simpleMessage("Delete error"),
+        "delete_tool": MessageLookupByLibrary.simpleMessage("Clear All"),
         "different_letter_desc": MessageLookupByLibrary.simpleMessage(
             "A different letter was pronounced"),
         "disable_repeat":
             MessageLookupByLibrary.simpleMessage("Disable Repeat"),
+        "done": MessageLookupByLibrary.simpleMessage("done"),
         "download_success":
             MessageLookupByLibrary.simpleMessage("Downloaded successfully"),
         "downloads_manager":
@@ -84,12 +100,19 @@ class MessageLookup extends MessageLookupByLibrary {
         "easy": MessageLookupByLibrary.simpleMessage("Easy"),
         "enable_tajweed":
             MessageLookupByLibrary.simpleMessage("Enable Tajweed"),
+        "endMemorizationSession":
+            MessageLookupByLibrary.simpleMessage("End Recitation Session"),
         "english_translation":
             MessageLookupByLibrary.simpleMessage("English Translation"),
         "enterPageNumber":
             MessageLookupByLibrary.simpleMessage("Enter page number"),
+        "enter_lesson_title": MessageLookupByLibrary.simpleMessage(
+            "Enter the lesson title first"),
+        "eraser_tool": MessageLookupByLibrary.simpleMessage("Eraser"),
         "error_deleted_successfully":
             MessageLookupByLibrary.simpleMessage("Error deleted successfully"),
+        "error_recording":
+            MessageLookupByLibrary.simpleMessage("Error Recording"),
         "error_saved_successfully":
             MessageLookupByLibrary.simpleMessage("Error saved successfully"),
         "error_singular": MessageLookupByLibrary.simpleMessage("1 Error"),
@@ -109,24 +132,64 @@ class MessageLookup extends MessageLookupByLibrary {
         "goToAyah": MessageLookupByLibrary.simpleMessage("Go to Ayah"),
         "goToPage": MessageLookupByLibrary.simpleMessage("Go to Page"),
         "guidance": MessageLookupByLibrary.simpleMessage("Guidance"),
+        "hand_pointer_tool": MessageLookupByLibrary.simpleMessage("Pan Tool"),
         "held_too_long":
             MessageLookupByLibrary.simpleMessage("Sound held too long"),
         "held_too_short":
             MessageLookupByLibrary.simpleMessage("Hold the sound longer"),
         "hide_words": MessageLookupByLibrary.simpleMessage("Hide Words"),
+        "highlighter_tool": MessageLookupByLibrary.simpleMessage("Highlighter"),
         "hizb": MessageLookupByLibrary.simpleMessage("Hizb"),
         "hold_longer":
             MessageLookupByLibrary.simpleMessage("Hold sound longer ↑"),
+        "import_lesson": MessageLookupByLibrary.simpleMessage("Import Lesson"),
+        "import_lesson_description": MessageLookupByLibrary.simpleMessage(
+            "Select a Talqeen lesson file to import the notes and recordings associated with it."),
+        "import_lesson_info": MessageLookupByLibrary.simpleMessage(
+            "The file must have the .talqeen extension and be created from the Talqeen app."),
+        "import_lesson_title":
+            MessageLookupByLibrary.simpleMessage("Import Lesson"),
+        "importing_lesson":
+            MessageLookupByLibrary.simpleMessage("Importing lesson..."),
         "invalidPage": MessageLookupByLibrary.simpleMessage(
             "Please enter a valid page (1-604)"),
         "juz": MessageLookupByLibrary.simpleMessage("Juz"),
         "language": MessageLookupByLibrary.simpleMessage("Language"),
         "lastRead": MessageLookupByLibrary.simpleMessage("Last Read"),
+        "lesson_file_creation_failed": MessageLookupByLibrary.simpleMessage(
+            "Failed to create the lesson file"),
+        "lesson_file_invalid":
+            MessageLookupByLibrary.simpleMessage("Invalid lesson file."),
+        "lesson_file_label":
+            MessageLookupByLibrary.simpleMessage("Lesson File"),
+        "lesson_file_save_failed": MessageLookupByLibrary.simpleMessage(
+            "Failed to save the lesson file to the selected location"),
+        "lesson_file_selection_failed": MessageLookupByLibrary.simpleMessage(
+            "Failed to select the lesson file."),
+        "lesson_import_failed": MessageLookupByLibrary.simpleMessage(
+            "Failed to import lesson, please check the file."),
+        "lesson_import_success": MessageLookupByLibrary.simpleMessage(
+            "Lesson imported successfully."),
+        "lesson_imported_successfully": MessageLookupByLibrary.simpleMessage(
+            "Lesson imported successfully"),
+        "lesson_save_cancelled":
+            MessageLookupByLibrary.simpleMessage("Save cancelled"),
+        "lesson_save_location":
+            MessageLookupByLibrary.simpleMessage("Save location"),
+        "lesson_saved_successfully":
+            MessageLookupByLibrary.simpleMessage("Lesson saved successfully"),
+        "lesson_title_hint": MessageLookupByLibrary.simpleMessage(
+            "Example: Surah An-Nur Lesson"),
+        "lesson_title_label":
+            MessageLookupByLibrary.simpleMessage("Lesson title"),
         "letter_skipped_desc":
             MessageLookupByLibrary.simpleMessage("This letter was skipped"),
         "listen_to_correct_pronunciation": MessageLookupByLibrary.simpleMessage(
             "Listen to correct pronunciation"),
         "listening": MessageLookupByLibrary.simpleMessage("Listening..."),
+        "manual_error": MessageLookupByLibrary.simpleMessage("Manual Error"),
+        "manual_error_added": MessageLookupByLibrary.simpleMessage(
+            "A note was added to this word"),
         "meanings": MessageLookupByLibrary.simpleMessage("Meanings"),
         "minutes": MessageLookupByLibrary.simpleMessage("min"),
         "multi_download":
@@ -142,6 +205,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "no_bookmarks":
             MessageLookupByLibrary.simpleMessage("No saved bookmarks found"),
         "no_errors": MessageLookupByLibrary.simpleMessage("No saved errors"),
+        "no_lesson_file_selected":
+            MessageLookupByLibrary.simpleMessage("No file selected"),
         "no_reciter_found": MessageLookupByLibrary.simpleMessage(
             "No reciter found with this name"),
         "no_results_found":
@@ -151,12 +216,15 @@ class MessageLookup extends MessageLookupByLibrary {
         "off": MessageLookupByLibrary.simpleMessage("Off"),
         "page": MessageLookupByLibrary.simpleMessage("Page"),
         "pause": MessageLookupByLibrary.simpleMessage("Pause"),
+        "penTool": MessageLookupByLibrary.simpleMessage("Pen"),
         "play": MessageLookupByLibrary.simpleMessage("Play Recitation"),
         "play_audio": MessageLookupByLibrary.simpleMessage("Play audio"),
         "play_custom_range":
             MessageLookupByLibrary.simpleMessage("Play custom range"),
         "play_full_quran":
             MessageLookupByLibrary.simpleMessage("Play full Quran"),
+        "play_recording":
+            MessageLookupByLibrary.simpleMessage("Play Recording"),
         "play_single_verse":
             MessageLookupByLibrary.simpleMessage("Play this verse only"),
         "play_to_end_of_surah":
@@ -191,6 +259,10 @@ class MessageLookup extends MessageLookupByLibrary {
             "Started recitation from Ayah"),
         "recitation_target_completed":
             MessageLookupByLibrary.simpleMessage("Recitation target completed"),
+        "recording_playback_failed": MessageLookupByLibrary.simpleMessage(
+            "Failed to play the recording"),
+        "recording_voice_note":
+            MessageLookupByLibrary.simpleMessage("Recording voice note"),
         "remove_bookmark":
             MessageLookupByLibrary.simpleMessage("Remove Bookmark"),
         "repeat_verse": MessageLookupByLibrary.simpleMessage("Repeat Verse"),
@@ -200,12 +272,16 @@ class MessageLookup extends MessageLookupByLibrary {
         "revelation": MessageLookupByLibrary.simpleMessage("Revelation"),
         "revelation_madani": MessageLookupByLibrary.simpleMessage("Medinan"),
         "revelation_makki": MessageLookupByLibrary.simpleMessage("Meccan"),
+        "saveMemorizationSession":
+            MessageLookupByLibrary.simpleMessage("Save Recitation Session"),
         "save_bookmark": MessageLookupByLibrary.simpleMessage("Save Bookmark"),
         "save_bookmark_button":
             MessageLookupByLibrary.simpleMessage("Save Bookmark"),
         "save_bookmark_title":
             MessageLookupByLibrary.simpleMessage("Save as Bookmark"),
         "save_error": MessageLookupByLibrary.simpleMessage("Save error"),
+        "save_to_device":
+            MessageLookupByLibrary.simpleMessage("Save to device"),
         "search": MessageLookupByLibrary.simpleMessage("Search"),
         "searchEmptyText": MessageLookupByLibrary.simpleMessage(
             "Type a word to search in the verses of the Holy Quran"),
@@ -218,7 +294,18 @@ class MessageLookup extends MessageLookupByLibrary {
         "search_reciter":
             MessageLookupByLibrary.simpleMessage("Search for reciter..."),
         "seconds": MessageLookupByLibrary.simpleMessage("Seconds"),
+        "select_lesson_file": MessageLookupByLibrary.simpleMessage(
+            "Select the lesson file first"),
         "settings": MessageLookupByLibrary.simpleMessage("Settings"),
+        "shareMemorizationSession":
+            MessageLookupByLibrary.simpleMessage("Share Recitation Session"),
+        "share_lesson_description": MessageLookupByLibrary.simpleMessage(
+            "Create a file containing the lesson notes and voice recordings to send to the student."),
+        "share_lesson_info": MessageLookupByLibrary.simpleMessage(
+            "The lesson notes and voice recordings will be included in the lesson file."),
+        "share_lesson_title":
+            MessageLookupByLibrary.simpleMessage("Share Lesson"),
+        "share_now": MessageLookupByLibrary.simpleMessage("Share"),
         "showFullPageTadabour": MessageLookupByLibrary.simpleMessage(
             "Show tadabour for the entire page"),
         "showSelectedAyahTadabour": MessageLookupByLibrary.simpleMessage(
@@ -231,6 +318,8 @@ class MessageLookup extends MessageLookupByLibrary {
         "sound_too_long":
             MessageLookupByLibrary.simpleMessage("Sound too long ↓"),
         "start": MessageLookupByLibrary.simpleMessage("Start"),
+        "startMemorizationSession":
+            MessageLookupByLibrary.simpleMessage("Start Memorization Session"),
         "start_download":
             MessageLookupByLibrary.simpleMessage("Start Download"),
         "start_recitation":

@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart';
-import 'package:elda3ia_tour/features/quran/presentation/manger/quran/quran_cubit.dart';
-import 'package:elda3ia_tour/features/quran/presentation/views/widgets/quran_top_bar.dart';
+import 'package:talqeen/features/quran/presentation/manger/quran/quran_cubit.dart';
+import 'package:talqeen/features/quran/presentation/views/widgets/quran_top_bar.dart';
 
 import '../../../../../../core/utls/widgets/app_animations.dart';
 
@@ -13,7 +13,8 @@ class QuranPageBody extends StatelessWidget {
   final bool isDarkMode;
   final List<HighlightVerse> combinedHighlights;
   final List<WordHighlight> wordHighlights;
-  final Function(int surah, int verse, int wordIndex, String wordText) onWordTap;
+  final Function(int surah, int verse, int wordIndex, String wordText)
+  onWordTap;
   final void Function(int, int, LongPressStartDetails)? onLongPress;
   final Function(int pageIndex) onPageChanged;
   final VoidCallback onTapTogglePlayer;

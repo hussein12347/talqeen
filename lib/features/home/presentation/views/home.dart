@@ -1,14 +1,13 @@
 import 'dart:io';
 
-import 'package:elda3ia_tour/const/constant.dart';
-import 'package:elda3ia_tour/core/utls/styles/app_styles.dart';
-import 'package:elda3ia_tour/features/home/presentation/views/widgets/hizb_list.dart';
-import 'package:elda3ia_tour/features/home/presentation/views/widgets/juz_list.dart';
-import 'package:elda3ia_tour/features/home/presentation/views/widgets/surahs_list.dart';
-import 'package:elda3ia_tour/features/quran/presentation/manger/quran/quran_cubit.dart';
+import 'package:talqeen/const/constant.dart';
+import 'package:talqeen/core/utls/styles/app_styles.dart';
+import 'package:talqeen/features/home/presentation/views/widgets/hizb_list.dart';
+import 'package:talqeen/features/home/presentation/views/widgets/juz_list.dart';
+import 'package:talqeen/features/home/presentation/views/widgets/surahs_list.dart';
+import 'package:talqeen/features/quran/presentation/manger/quran/quran_cubit.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:in_app_update/in_app_update.dart';
@@ -104,9 +103,8 @@ class _HomeViewState extends State<HomeView> {
                                 gradient: LinearGradient(
                                   colors: [
                                     Theme.of(context).colorScheme.secondary,
-                                    Theme.of(
-                                      context,
-                                    ).colorScheme.secondary.withValues(alpha: 0.8),
+                                    Theme.of(context).colorScheme.secondary
+                                        .withValues(alpha: 0.8),
                                   ],
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
@@ -114,9 +112,10 @@ class _HomeViewState extends State<HomeView> {
                                 borderRadius: BorderRadius.circular(24),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.secondary.withValues(alpha: 0.3),
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .secondary
+                                        .withValues(alpha: 0.3),
                                     blurRadius: 20,
                                     spreadRadius: 2,
                                     offset: const Offset(0, 8),
@@ -199,7 +198,9 @@ class _HomeViewState extends State<HomeView> {
                                                         context,
                                                       ).copyWith(
                                                         color: Colors.white
-                                                            .withValues(alpha: 0.9),
+                                                            .withValues(
+                                                              alpha: 0.9,
+                                                            ),
                                                       ),
                                                 ),
                                             ],

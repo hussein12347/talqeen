@@ -1,14 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ffi';
 import 'package:audio_session/audio_session.dart';
 import 'package:bloc/bloc.dart';
-import 'package:elda3ia_tour/features/quran/data/models/book_mark_model.dart';
-import 'package:elda3ia_tour/features/quran/data/models/error_bookmark_model.dart';
-import 'package:elda3ia_tour/features/quran/data/models/tadabour_model.dart';
-import 'package:elda3ia_tour/features/quran/data/repos/quran_repo.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:talqeen/features/quran/data/models/book_mark_model.dart';
+import 'package:talqeen/features/quran/data/models/error_bookmark_model.dart';
+import 'package:talqeen/features/quran/data/models/tadabour_model.dart';
+import 'package:talqeen/features/quran/data/repos/quran_repo.dart';
+import 'package:talqeen/features/quran/presentation/views/widgets/add_book_mark_sheet.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart';
 import 'package:recite_quran/recite_quran.dart';
@@ -30,6 +30,8 @@ class QuranCubit extends Cubit<QuranState> {
   bool isReadingTajweed = true;
   List<BookMarkModel> bookmarks = [];
   List<ErrorBookmarkModel> errorBookmarks = [];
+  List<BookMarkModel> memorizationSessionBookmarks = [];
+  List<ErrorBookmarkModel> memorizationSessionErrorBookmarks = [];
 
   late final SherpaEngine engine;
   late final AudioProcessor audioProcessor;
@@ -39,9 +41,10 @@ class QuranCubit extends Cubit<QuranState> {
 
   bool isRecording = false;
   bool isVoiceSearching = false;
-  bool isTajweed = true;
+  bool isTajweed = false;
   bool hideWords = false;
   bool _busy = false;
+  bool isMemorizationSession = false;
 
   int? currentRecitationSurah;
   int? recitationEndVerse;
@@ -71,20 +74,19 @@ class QuranCubit extends Cubit<QuranState> {
   Future<void> initQuran() async {
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
       try {
-     final session = await AudioSession.instance;
+        final session = await AudioSession.instance;
         await session.configure(
           AudioSessionConfiguration(
             avAudioSessionCategory: AVAudioSessionCategory.playAndRecord,
             avAudioSessionCategoryOptions:
                 AVAudioSessionCategoryOptions.defaultToSpeaker |
                 AVAudioSessionCategoryOptions.allowBluetooth |
-                AVAudioSessionCategoryOptions.mixWithOthers, 
+                AVAudioSessionCategoryOptions.mixWithOthers,
             avAudioSessionMode: AVAudioSessionMode.defaultMode,
           ),
         );
       } catch (_) {}
     }
-      
 
     engine = SherpaEngine();
     engine.initialize();
@@ -156,19 +158,116 @@ class QuranCubit extends Cubit<QuranState> {
     }
   }
 
+  void toggleMemorizationSession() {
+    if (!isMemorizationSession) {
+      memorizationSessionBookmarks.clear();
+      memorizationSessionErrorBookmarks.clear();
+      isMemorizationSession = true;
+    } else {
+      bookmarks.removeWhere(
+        (b) => memorizationSessionBookmarks.any((m) => m.id == b.id),
+      );
+
+      errorBookmarks.removeWhere(
+        (e) => memorizationSessionErrorBookmarks.any((m) => m.id == e.id),
+      );
+
+      memorizationSessionBookmarks.clear();
+      memorizationSessionErrorBookmarks.clear();
+      isMemorizationSession = false;
+    }
+    emit(QuranInitial());
+  }
+
+  void addBookmarkToMemorizationSession(BookMarkModel bookmark) {
+    memorizationSessionBookmarks.add(bookmark);
+    bookmarks.insert(0, bookmark);
+    emit(QuranInitial());
+  }
+
+  void removeBookmarkFromMemorizationSession(BookMarkModel bookmark) {
+    bookmarks.removeWhere(
+      (b) =>
+          b.surahNumber == bookmark.surahNumber &&
+          b.verseNumber == bookmark.verseNumber,
+    );
+
+    memorizationSessionBookmarks.removeWhere(
+      (b) =>
+          b.surahNumber == bookmark.surahNumber &&
+          b.verseNumber == bookmark.verseNumber,
+    );
+
+    emit(QuranInitial());
+  }
+
+  void addErrorBookmarkToMemorizationSession(ErrorBookmarkModel error) {
+    memorizationSessionErrorBookmarks.add(error);
+    errorBookmarks.insert(0, error);
+    emit(QuranInitial());
+  }
+
+  void removeErrorBookmarkFromMemorizationSession(ErrorBookmarkModel error) {
+    memorizationSessionErrorBookmarks.removeWhere(
+      (e) =>
+          e.surahNumber == error.surahNumber &&
+          e.verseNumber == error.verseNumber &&
+          e.wordIndex == error.wordIndex,
+    );
+
+    errorBookmarks.removeWhere(
+      (e) =>
+          e.surahNumber == error.surahNumber &&
+          e.verseNumber == error.verseNumber &&
+          e.wordIndex == error.wordIndex,
+    );
+
+    emit(QuranInitial());
+  }
+
+  Future<void> addSessionBookMarksToDataBase() async {
+    for (var bookmark in memorizationSessionBookmarks) {
+      final id = await repo.addBookmark(bookmark);
+      if (id != -1) {
+        final index = bookmarks.indexWhere(
+          (b) =>
+              b.surahNumber == bookmark.surahNumber &&
+              b.verseNumber == bookmark.verseNumber,
+        );
+        if (index != -1) {
+          bookmarks[index] = BookMarkModel.fromMap({
+            ...bookmarks[index].toMap(),
+            'id': id,
+          });
+        }
+      }
+    }
+
+    for (var error in memorizationSessionErrorBookmarks) {
+      final id = await repo.addOrUpdateErrorBookmark(error);
+      if (id != -1) {
+        final index = errorBookmarks.indexWhere(
+          (e) =>
+              e.surahNumber == error.surahNumber &&
+              e.verseNumber == error.verseNumber &&
+              e.wordIndex == error.wordIndex,
+        );
+        if (index != -1) {
+          errorBookmarks[index] = ErrorBookmarkModel.fromMap({
+            ...errorBookmarks[index].toMap(),
+            'id': id,
+          });
+        }
+      }
+    }
+
+    memorizationSessionBookmarks.clear();
+    memorizationSessionErrorBookmarks.clear();
+    isMemorizationSession = false;
+    emit(QuranInitial());
+  }
+
   Future<void> fetchBookmarks() async {
-    bookmarks = await repo.getAllBookmarks();
-    emit(QuranInitial());
-  }
-
-  Future<void> deleteBookmark(int id) async {
-    await repo.deleteBookmark(id);
-    bookmarks.removeWhere((e) => e.id == id);
-    emit(QuranInitial());
-  }
-
-  Future<void> addBookmark(BookMarkModel bookmark) async {
-    await repo.addBookmark(bookmark);
     bookmarks = await repo.getAllBookmarks();
     emit(QuranInitial());
   }
@@ -178,16 +277,102 @@ class QuranCubit extends Cubit<QuranState> {
     emit(QuranInitial());
   }
 
-  Future<void> addOrUpdateErrorBookmark(ErrorBookmarkModel error) async {
-    await repo.addOrUpdateErrorBookmark(error);
-    errorBookmarks = await repo.getAllErrorBookmarks();
+  Future<void> addBookmark(BookMarkModel bookmark) async {
+    debugPrint('BOOKMARK RECORDE: ${bookmark.recorde}');
+    debugPrint('BOOKMARK MAP: ${bookmark.toMap()}');
+    final id = await repo.addBookmark(bookmark);
+    if (id != -1) {
+      final updatedBookmark = BookMarkModel.fromMap({
+        ...bookmark.toMap(),
+        'id': id,
+      });
+      final index = bookmarks.indexWhere(
+        (b) =>
+            b.surahNumber == bookmark.surahNumber &&
+            b.verseNumber == bookmark.verseNumber,
+      );
+
+      if (index != -1) {
+        bookmarks[index] = updatedBookmark;
+      } else {
+        bookmarks.insert(0, updatedBookmark);
+      }
+      emit(QuranInitial());
+    }
+  }
+
+  Future<void> deleteBookmark(int id) async {
+    final deleted = await repo.deleteBookmark(id);
+
+    if (!deleted) {
+      return;
+    }
+
+    bookmarks.removeWhere((e) => e.id == id);
     emit(QuranInitial());
   }
 
+  Future<void> addOrUpdateErrorBookmark(ErrorBookmarkModel error) async {
+    final id = await repo.addOrUpdateErrorBookmark(error);
+    if (id != -1) {
+      final updatedError = ErrorBookmarkModel.fromMap({
+        ...error.toMap(),
+        'id': id,
+      });
+      final index = errorBookmarks.indexWhere(
+        (e) =>
+            e.surahNumber == error.surahNumber &&
+            e.verseNumber == error.verseNumber &&
+            e.wordIndex == error.wordIndex,
+      );
+
+      if (index != -1) {
+        errorBookmarks[index] = updatedError;
+      } else {
+        errorBookmarks.insert(0, updatedError);
+      }
+      emit(QuranInitial());
+    }
+  }
+
   Future<void> deleteErrorBookmark(int id) async {
-    await repo.deleteErrorBookmark(id);
+    final deleted = await repo.deleteErrorBookmark(id);
+
+    if (!deleted) {
+      return;
+    }
+
     errorBookmarks.removeWhere((e) => e.id == id);
     emit(QuranInitial());
+  }
+
+  Future<String?> createCurrentLessonFile({
+    String? title,
+    String? outputDirectory,
+  }) async {
+    return await repo.createLessonFile(
+      bookmarks: List<BookMarkModel>.from(memorizationSessionBookmarks),
+      errorBookmarks: List<ErrorBookmarkModel>.from(
+        memorizationSessionErrorBookmarks,
+      ),
+      title: title,
+      outputDirectory: outputDirectory,
+    );
+  }
+
+  Future<bool> importLessonFile(String filePath) async {
+    final success = await repo.importLessonFile(filePath);
+
+    if (!success) {
+      return false;
+    }
+
+    bookmarks = await repo.getAllBookmarks();
+    errorBookmarks = await repo.getAllErrorBookmarks();
+
+    emit(QuranInitial());
+
+    return true;
   }
 
   Future<void> updateLastRead(int page, int surah, {int? verse}) async {
@@ -377,7 +562,7 @@ class QuranCubit extends Cubit<QuranState> {
     emit(QuranInitial());
   }
 
-Future<void> _configureSessionForAsr() async {
+  Future<void> _configureSessionForAsr() async {
     try {
       final session = await AudioSession.instance;
       if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
@@ -398,9 +583,10 @@ Future<void> _configureSessionForAsr() async {
             avAudioSessionMode: AVAudioSessionMode.defaultMode,
             androidAudioAttributes: const AndroidAudioAttributes(
               contentType: AndroidAudioContentType.music,
-              usage: AndroidAudioUsage.media, 
+              usage: AndroidAudioUsage.media,
             ),
-            androidAudioFocusGainType: AndroidAudioFocusGainType.gainTransientMayDuck, 
+            androidAudioFocusGainType:
+                AndroidAudioFocusGainType.gainTransientMayDuck,
             androidWillPauseWhenDucked: false,
           ),
         );
@@ -408,6 +594,7 @@ Future<void> _configureSessionForAsr() async {
       await session.setActive(true);
     } catch (_) {}
   }
+
   Future<void> _resetAudioSessionMusic() async {
     try {
       final session = await AudioSession.instance;
@@ -449,6 +636,89 @@ Future<void> _configureSessionForAsr() async {
     required VoidCallback onShowPlayer,
     required VoidCallback onRetry,
   }) async {
+    if (isMemorizationSession) {
+      // Check for an existing temporary session error bookmark first.
+      ErrorBookmarkModel? existingSessionError;
+
+      try {
+        existingSessionError = memorizationSessionErrorBookmarks.firstWhere(
+          (e) =>
+              e.surahNumber == surah &&
+              e.verseNumber == verse &&
+              e.wordIndex == wordIndex,
+        );
+      } catch (_) {
+        // Not found in current session.
+      }
+
+      // Also check persisted error bookmarks.
+      if (existingSessionError == null) {
+        try {
+          existingSessionError = errorBookmarks.firstWhere(
+            (e) =>
+                e.surahNumber == surah &&
+                e.verseNumber == verse &&
+                e.wordIndex == wordIndex,
+          );
+        } catch (_) {
+          // Not found in persisted bookmarks.
+        }
+      }
+
+      // If the word already has a note/error bookmark, show it instead
+      // of opening AddBookmarkSheet again.
+      if (existingSessionError != null) {
+        final decoded = jsonDecode(existingSessionError.errorsData) as List;
+
+        final items = decoded.map((e) => ErrorItem.fromJson(e)).toList();
+
+        ErrorDetailDialog.show(
+          context,
+          surahNumber: surah,
+          verseNumber: verse,
+          wordIndex: wordIndex,
+          word: wordText,
+          errors: items,
+          audioUrl:
+              'https://cdn.islamic.app/quran/audio-word/$surah/$verse/${wordIndex + 1}.mp3',
+          recorde: existingSessionError.recorde,
+          onRetry: onRetry,
+        );
+
+        return;
+      }
+
+      // Normal ayah bookmark inside the current memorization session.
+      final hasSessionBookmark = memorizationSessionBookmarks.any(
+        (bookmark) =>
+            bookmark.surahNumber == surah && bookmark.verseNumber == verse,
+      );
+
+      if (hasSessionBookmark) {
+        final bookmark = memorizationSessionBookmarks.firstWhere(
+          (bookmark) =>
+              bookmark.surahNumber == surah && bookmark.verseNumber == verse,
+        );
+
+        removeBookmarkFromMemorizationSession(bookmark);
+        return;
+      }
+
+      await showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+        builder: (_) => AddBookmarkSheet(
+          surahNumber: surah,
+          verseNumber: verse,
+          wordIndex: wordIndex,
+          wordText: wordText,
+        ),
+      );
+
+      return;
+    }
+
     if (!isRecording) {
       final savedError = errorBookmarks
           .where(
@@ -461,7 +731,9 @@ Future<void> _configureSessionForAsr() async {
 
       if (savedError != null) {
         final decoded = jsonDecode(savedError.errorsData) as List;
+
         final items = decoded.map((e) => ErrorItem.fromJson(e)).toList();
+
         ErrorDetailDialog.show(
           context,
           surahNumber: surah,
@@ -471,15 +743,18 @@ Future<void> _configureSessionForAsr() async {
           errors: items,
           audioUrl:
               'https://cdn.islamic.app/quran/audio-word/$surah/$verse/${wordIndex + 1}.mp3',
+          recorde: savedError.recorde,
           onRetry: onRetry,
         );
       } else {
         onTogglePlayer();
       }
+
       return;
     }
 
     final ctrl = highlightingCtrl;
+
     final wasRecited =
         ctrl.isWordGreen(verse, wordIndex) ||
         ctrl.isWordRed(verse, wordIndex) ||
@@ -492,6 +767,7 @@ Future<void> _configureSessionForAsr() async {
     }
 
     final errors = ctrl.getWordErrors(verse, wordIndex);
+
     final isMissedWord =
         (errors == null || errors.isEmpty) && ctrl.isWordRed(verse, wordIndex);
 
@@ -499,6 +775,7 @@ Future<void> _configureSessionForAsr() async {
       onShowPlayer();
 
       List<ErrorItem> errorItems = [];
+
       if (errors != null && errors.isNotEmpty) {
         errorItems = errors.map((e) => ErrorItem.fromReciterError(e)).toList();
       } else if (isMissedWord) {

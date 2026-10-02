@@ -1,12 +1,7 @@
-import 'package:elda3ia_tour/const/resource.dart';
-import 'package:elda3ia_tour/core/utls/functions/convert_to_arabic.dart';
-import 'package:elda3ia_tour/core/utls/functions/is_arabic.dart';
-import 'package:elda3ia_tour/core/utls/styles/app_styles.dart';
-import 'package:elda3ia_tour/features/quran/data/models/tadabour_model.dart';
-import 'package:elda3ia_tour/features/quran/presentation/views/widgets/tadabour/tadabour_item_widget.dart';
-import 'package:elda3ia_tour/generated/l10n.dart';
+import 'package:talqeen/features/quran/data/models/tadabour_model.dart';
+import 'package:talqeen/features/quran/presentation/views/widgets/tadabour/tadabour_item_widget.dart';
+import 'package:talqeen/generated/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:qcf_quran_plus/qcf_quran_plus.dart';
 
 class TadabourListWidget extends StatelessWidget {
   const TadabourListWidget({
@@ -22,17 +17,19 @@ class TadabourListWidget extends StatelessWidget {
   final int defaultAyaNumber;
 
   final bool isAyahOnly;
-bool _isAyaMatch(TadabourModel item, int activeAya) {
+  bool _isAyaMatch(TadabourModel item, int activeAya) {
     final start = item.startAya;
     final end = item.endAya;
-    if (start != null && end != null) return activeAya >= start && activeAya <= end;
+    if (start != null && end != null) {
+      return activeAya >= start && activeAya <= end;
+    }
     if (start != null) return activeAya == start;
     if (end != null) return activeAya == end;
     return false;
   }
+
   @override
   Widget build(BuildContext context) {
-    
     if (list.isEmpty) {
       return Center(
         child: Column(
@@ -41,13 +38,13 @@ bool _isAyaMatch(TadabourModel item, int activeAya) {
             Container(
               padding: const EdgeInsets.all(28),
               decoration: BoxDecoration(
-                color: Theme.of(context).hintColor.withOpacity(0.05),
+                color: Theme.of(context).hintColor.withValues(alpha: 0.05),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.auto_stories_rounded,
                 size: 72,
-                color: Theme.of(context).hintColor.withOpacity(0.4),
+                color: Theme.of(context).hintColor.withValues(alpha: 0.4),
               ),
             ),
             const SizedBox(height: 24),
@@ -71,7 +68,7 @@ bool _isAyaMatch(TadabourModel item, int activeAya) {
       itemCount: list.length,
       separatorBuilder: (context, index) => const SizedBox(height: 24),
       itemBuilder: (context, index) {
-      final item = list[index];
+        final item = list[index];
 
         bool isSelected = false;
         if (!isAyahOnly) {
@@ -81,7 +78,7 @@ bool _isAyaMatch(TadabourModel item, int activeAya) {
         return TadabourItemWidget(
           item: item,
           defaultSurahNumber: defaultSurahNumber,
-          isSelected: isSelected, 
+          isSelected: isSelected,
         );
       },
     );

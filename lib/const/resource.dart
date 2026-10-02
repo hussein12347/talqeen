@@ -148,7 +148,9 @@ class R {
   /// ![preview](file://E:\projects\zpot\assets\images\png\splash.png)
   static const String assetsImagesPngSplashPng = 'assets/images/png/splash.png';
 
-static const String assetsImagesPngOrnamentPng = 'assets/images/png/ornament.png';
+  static const String assetsImagesPngOrnamentPng =
+      'assets/images/png/ornament.png';
+
   /// ![preview](file://E:\projects\zpot\assets\images\svg\heart.svg)
   static const String assetsImagesSvgHeartSvg = 'assets/images/svg/heart.svg';
 
@@ -170,9 +172,20 @@ static const String assetsImagesPngOrnamentPng = 'assets/images/png/ornament.png
   /// ![preview](file://E:\projects\zpot\assets\images\svg\setting.svg)
   static const String assetsImagesSvgSettingSvg =
       'assets/images/svg/setting.svg';
-    static const String assetsAudioErrorSoundMp3 =
-      'assets/audio/error_sound.mp3';
+  static const String assetsAudioErrorSoundMp3 = 'assets/audio/error_sound.mp3';
+  static const String assetsAudioInfoMp3 = 'assets/audio/info.mp3';
+  static const String assetsJsonTadabour8Json = 'assets/json/tadabour8.json';
 
-      static const String assetsJsonTadabour8Json =
-      'assets/json/tadabour8.json';
+  static const String assetsSvgsCursorSvg = 'assets/svgs/cursor.svg';
+  static const String assetsSvgsDeleteSvg = 'assets/svgs/delete.svg';
+  static const String assetsSvgsEraserSvg = 'assets/svgs/eraser.svg';
+  static const String assetsSvgsHandPointerSvg = 'assets/svgs/hand_pointer.svg';
+  static const String assetsSvgsHighlighterSvg = 'assets/svgs/highlighter.svg';
+  static const String assetsSvgsAddSvg = 'assets/svgs/add.svg';
+
+
+
+
+
+
 }

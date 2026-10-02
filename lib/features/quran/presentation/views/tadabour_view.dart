@@ -1,8 +1,7 @@
-import 'package:elda3ia_tour/core/utls/functions/convert_to_arabic.dart';
-import 'package:elda3ia_tour/core/utls/functions/is_arabic.dart';
-import 'package:elda3ia_tour/features/quran/presentation/manger/quran/quran_cubit.dart';
-import 'package:elda3ia_tour/features/quran/presentation/views/widgets/tadabour/tadabour_list_widget.dart';
-import 'package:elda3ia_tour/generated/l10n.dart';
+import 'package:talqeen/core/utls/functions/is_arabic.dart';
+import 'package:talqeen/features/quran/presentation/manger/quran/quran_cubit.dart';
+import 'package:talqeen/features/quran/presentation/views/widgets/tadabour/tadabour_list_widget.dart';
+import 'package:talqeen/generated/l10n.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,8 +38,9 @@ class _TadabourViewState extends State<TadabourView> {
   bool _isAyaMatch(dynamic item, int activeAya) {
     final start = item.startAya;
     final end = item.endAya;
-    if (start != null && end != null)
+    if (start != null && end != null) {
       return activeAya >= start && activeAya <= end;
+    }
     if (start != null) return activeAya == start;
     if (end != null) return activeAya == end;
     return false;
@@ -72,7 +72,7 @@ class _TadabourViewState extends State<TadabourView> {
               decoration: BoxDecoration(
                 color: Theme.of(
                   context,
-                ).colorScheme.surfaceVariant.withOpacity(0.4),
+                ).colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: TabBar(
@@ -83,7 +83,7 @@ class _TadabourViewState extends State<TadabourView> {
                   borderRadius: BorderRadius.circular(8),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.08),
+                      color: Colors.black.withValues(alpha: 0.08),
                       blurRadius: 6,
                       offset: const Offset(0, 2),
                     ),
@@ -173,7 +173,6 @@ class _TadabourViewState extends State<TadabourView> {
                         });
                       },
                     ),
-                  
                   ),
                   Expanded(
                     child: TabBarView(

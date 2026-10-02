@@ -4,8 +4,6 @@ import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../../qcf_quran_plus.dart';
 import '../data/quran_data.dart';
-import '../models/highlight_verse.dart';
-import '../models/highlight_word.dart';
 import '../widgets/bsmallah_widget.dart';
 import '../widgets/surah_header_widget.dart';
 
@@ -143,7 +141,7 @@ class QuranSurahListView extends StatelessWidget {
               .trim();
 
           // Regex to filter out verse numbering digits and specific symbols.
-          final digitsRegex = RegExp(r'^[\d٠-٩*-]+$');
+          final digitsRegex = RegExp(r'^[\d٠-٩۩۞ۤ\u06D6-\u06DC\u06DE\u06E4\u06E9]+$');
 
           final logicalWords = ayaText
               .split(RegExp(r'\s+'))

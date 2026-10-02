@@ -1,10 +1,9 @@
-import 'package:elda3ia_tour/features/quran/presentation/views/widgets/tafsir_section.dart';
+import 'package:talqeen/features/quran/presentation/views/widgets/tafsir_section.dart';
 import 'package:flutter/material.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart';
 
 import '../../../../../generated/l10n.dart';
 import '../../../data/repos/quran_repo.dart';
-import '../../../data/repos/quran_repo_impl.dart';
 import 'info_card.dart';
 
 /// A draggable bottom sheet that displays comprehensive details for a specific Ayah.
@@ -61,10 +60,10 @@ class AyahDetailSheet extends StatelessWidget {
             Text(
               '${s.surah} ${getSurahNameArabic(surahNumber)} - ${s.ayah} $verseNumber',
               style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: primaryColor,
-                  fontFamily: 'Cairo'
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: primaryColor,
+                fontFamily: 'Cairo',
               ),
             ),
             const SizedBox(height: 20),
@@ -78,27 +77,72 @@ class AyahDetailSheet extends StatelessWidget {
                   // --- 1. Quick Info Cards Row ---
                   Row(
                     children: [
-                      Expanded(child: InfoCard(title: s.page, value: '${getPageNumber(surahNumber, verseNumber)}', icon: Icons.find_in_page_outlined)),
+                      Expanded(
+                        child: InfoCard(
+                          title: s.page,
+                          value: '${getPageNumber(surahNumber, verseNumber)}',
+                          icon: Icons.find_in_page_outlined,
+                        ),
+                      ),
                       const SizedBox(width: 8),
-                      Expanded(child: InfoCard(title: s.juz, value: '${getJuzNumber(surahNumber, verseNumber)}', icon: Icons.pie_chart_outline)),
+                      Expanded(
+                        child: InfoCard(
+                          title: s.juz,
+                          value: '${getJuzNumber(surahNumber, verseNumber)}',
+                          icon: Icons.pie_chart_outline,
+                        ),
+                      ),
                       const SizedBox(width: 8),
                       // Localization for Revelation place (Makkah/Madinah)
-                      Expanded(child: InfoCard(title: s.revelation, value: revelation == 'Makkah' ? s.revelation_makki : s.revelation_madani, icon: Icons.location_on_outlined)),
+                      Expanded(
+                        child: InfoCard(
+                          title: s.revelation,
+                          value: revelation == 'Makkah'
+                              ? s.revelation_makki
+                              : s.revelation_madani,
+                          icon: Icons.location_on_outlined,
+                        ),
+                      ),
                       const SizedBox(width: 8),
-                      Expanded(child: InfoCard(title: s.quarter, value: '${getQuarterNumber(surahNumber, verseNumber)}', icon: Icons.donut_large_outlined)),
+                      Expanded(
+                        child: InfoCard(
+                          title: s.quarter,
+                          value:
+                              '${getQuarterNumber(surahNumber, verseNumber)}',
+                          icon: Icons.donut_large_outlined,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 25),
 
                   // --- 2. Detailed Text Sections ---
                   // Arabic Tafsir Al-Muyassar
-                  TafsirSection(title: s.tafsir_moyser, content: repo.getTafsirText(surahNumber, verseNumber), isArabic: true),
+                  TafsirSection(
+                    title: s.tafsir_moyser,
+                    content: repo.getTafsirText(surahNumber, verseNumber),
+                    isArabic: true,
+                  ),
 
                   // English Tafsir
-                  TafsirSection(title: s.tafsir_english, content: repo.getEnTafsir(surahNumber: surahNumber, ayahNumber: verseNumber), isArabic: false),
+                  TafsirSection(
+                    title: s.tafsir_english,
+                    content: repo.getEnTafsir(
+                      surahNumber: surahNumber,
+                      ayahNumber: verseNumber,
+                    ),
+                    isArabic: false,
+                  ),
 
                   // English Translation
-                  TafsirSection(title: s.english_translation, content: repo.getEnTranslation(surahNumber: surahNumber, ayahNumber: verseNumber), isArabic: false),
+                  TafsirSection(
+                    title: s.english_translation,
+                    content: repo.getEnTranslation(
+                      surahNumber: surahNumber,
+                      ayahNumber: verseNumber,
+                    ),
+                    isArabic: false,
+                  ),
 
                   const SizedBox(height: 30),
                 ],
@@ -114,7 +158,8 @@ class AyahDetailSheet extends StatelessWidget {
   /// it can be dragged.
   Widget _buildDragHandle() {
     return Container(
-      width: 50, height: 5,
+      width: 50,
+      height: 5,
       decoration: BoxDecoration(
         color: Colors.grey.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(10),

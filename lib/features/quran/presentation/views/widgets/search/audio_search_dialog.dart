@@ -1,4 +1,4 @@
-import 'package:elda3ia_tour/core/utls/functions/show_message.dart';
+import 'package:talqeen/core/utls/functions/show_message.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,10 +38,7 @@ class _AudioSearchDialogState extends State<AudioSearchDialog> {
 
           context.push(
             kQuranPageViewRoute,
-            extra: {
-              "surahNumber": match?.surah,
-              "verseNumber": match?.ayah,
-            },
+            extra: {"surahNumber": match?.surah, "verseNumber": match?.ayah},
           );
         }
 
@@ -93,10 +90,7 @@ class _AudioSearchDialogState extends State<AudioSearchDialog> {
                 const SizedBox(height: 8),
                 Text(
                   S.of(context).recitationSearchDescription,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey,
-                  ),
+                  style: const TextStyle(fontSize: 14, color: Colors.grey),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),

@@ -1,7 +1,7 @@
 // 💡 File 3: quran_player_state.dart
 // 💡 This is the dedicated state class for the Quran Player.
 
-import 'package:elda3ia_tour/features/quran/data/models/audio_model.dart';
+import 'package:talqeen/features/quran/data/models/audio_model.dart';
 import 'package:equatable/equatable.dart';
 
 /// Represents the current state of the Quran audio player.
@@ -40,9 +40,7 @@ class QuranPlayerState extends Equatable {
 
   /// Factory constructor to generate the default initial state.
   factory QuranPlayerState.initial() {
-    return const QuranPlayerState(
-      isRepeating: false,
-    );
+    return const QuranPlayerState(isRepeating: false);
   }
 
   /// Creates a copy of the current state while replacing the specified fields

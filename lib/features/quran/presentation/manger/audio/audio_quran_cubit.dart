@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:elda3ia_tour/features/quran/data/models/audio_model.dart';
+import 'package:talqeen/features/quran/data/models/audio_model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
@@ -53,8 +53,8 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
   final bool _isDesktop = !kIsWeb && (Platform.isWindows || Platform.isLinux);
 
   QuranPlayerCubit(this.audioCubit)
-      : _previousProcessingState = audioCubit.state.processingState,
-        super(QuranPlayerState.initial()) {
+    : _previousProcessingState = audioCubit.state.processingState,
+      super(QuranPlayerState.initial()) {
     _listenToAudioCubit();
   }
 
@@ -149,9 +149,19 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
         final startEndVerse = (_rangeStartSurah == _targetEndSurah)
             ? _targetEndVerse!
             : getVerseCount(_rangeStartSurah!);
-        await _startSurahSegment(_rangeStartSurah!, _rangeStartVerse!, startEndVerse);
-      } else if (_isSequence && _rangeStartSurah != null && _rangeStartVerse != null) {
-        await _startSurahSegment(_rangeStartSurah!, _rangeStartVerse!, getVerseCount(_rangeStartSurah!));
+        await _startSurahSegment(
+          _rangeStartSurah!,
+          _rangeStartVerse!,
+          startEndVerse,
+        );
+      } else if (_isSequence &&
+          _rangeStartSurah != null &&
+          _rangeStartVerse != null) {
+        await _startSurahSegment(
+          _rangeStartSurah!,
+          _rangeStartVerse!,
+          getVerseCount(_rangeStartSurah!),
+        );
       } else {
         await _playSourceAtIndex(0, gap: _verseGap);
       }
@@ -249,8 +259,9 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
     _entrySurahs = [];
     _entryVerses = [];
 
-    final filePath =
-        await copyAssetToTemp('assets/images/png/${state.currentReciter!.id}.jpg');
+    final filePath = await copyAssetToTemp(
+      'assets/images/png/${state.currentReciter!.id}.jpg',
+    );
 
     for (int v = fromVerse; v <= toVerse; v++) {
       final reciter = state.currentReciter!;
@@ -258,7 +269,9 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
       final title = LanguageHelper.isArabic()
           ? "${getSurahNameArabic(surahId)} - ${getVerse(surahId, v)}"
           : "${getSurahName(surahId)} - ${getVerse(surahId, v)}";
-      final artist = LanguageHelper.isArabic() ? reciter.nameAr : reciter.nameEn;
+      final artist = LanguageHelper.isArabic()
+          ? reciter.nameAr
+          : reciter.nameEn;
 
       if (localPath != null) {
         _sources.add(
@@ -464,7 +477,7 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
   Future<void> stop() async {
     _isStopping = true;
     _isWaitingGap = false;
-    
+
     cancelTimer();
 
     await audioCubit.stop();

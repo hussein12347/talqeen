@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart' as sqlDatabase;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -13,6 +14,7 @@ class MySqlDataBase extends CRUD {
     if (_db == null || !_db!.isOpen) {
       await _initDatabase();
     }
+
     return _db;
   }
 
@@ -22,11 +24,11 @@ class MySqlDataBase extends CRUD {
       sqlDatabase.databaseFactory = databaseFactoryFfi;
     }
 
-    String databasePath = await sqlDatabase.getDatabasesPath();
-    String databaseName = "quran.db";
-    String realDatabasePath = join(databasePath, databaseName);
+    final databasePath = await sqlDatabase.getDatabasesPath();
+    final databaseName = 'quran.db';
+    final realDatabasePath = join(databasePath, databaseName);
 
-    int version = 2;
+    const version = 4;
 
     _db = await sqlDatabase.openDatabase(
       realDatabasePath,
@@ -35,18 +37,23 @@ class MySqlDataBase extends CRUD {
       onUpgrade: _onUpgrade,
       onOpen: (db) async {
         await db.execute('PRAGMA foreign_keys = ON;');
+        await _ensureSchema(db);
       },
     );
   }
 
-  Future<void> _onCreate(sqlDatabase.Database db, int version) async {
+  Future<void> _onCreate(
+    sqlDatabase.Database db,
+    int version,
+  ) async {
     await db.execute('''
       CREATE TABLE IF NOT EXISTS $kBookmarksTableName (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         $kSurahNumberColumn INTEGER NOT NULL,
         $kVerseNumberColumn INTEGER NOT NULL,
-        $kNoteColumn TEXT, 
+        $kNoteColumn TEXT,
         $kColorColumn INTEGER NOT NULL,
+        $kRecordeColumn TEXT,
         $kCreatedAtColumn TEXT NOT NULL
       )
     ''');
@@ -59,12 +66,18 @@ class MySqlDataBase extends CRUD {
         $kWordIndexColumn INTEGER NOT NULL,
         $kWordTextColumn TEXT NOT NULL,
         $kErrorsDataColumn TEXT NOT NULL,
+        $kColorColumn INTEGER NOT NULL DEFAULT 4294922834,
+        $kRecordeColumn TEXT,
         $kCreatedAtColumn TEXT NOT NULL
       )
     ''');
   }
 
-  Future<void> _onUpgrade(sqlDatabase.Database db, int oldVersion, int newVersion) async {
+  Future<void> _onUpgrade(
+    sqlDatabase.Database db,
+    int oldVersion,
+    int newVersion,
+  ) async {
     if (oldVersion < 2) {
       await db.execute('''
         CREATE TABLE IF NOT EXISTS $kErrorsTableName (
@@ -78,6 +91,54 @@ class MySqlDataBase extends CRUD {
         )
       ''');
     }
+
+    await _ensureSchema(db);
+  }
+
+  Future<void> _ensureSchema(sqlDatabase.Database db) async {
+    await _addColumnIfMissing(
+      db: db,
+      tableName: kBookmarksTableName,
+      columnName: kRecordeColumn,
+      columnDefinition: 'TEXT',
+    );
+
+    await _addColumnIfMissing(
+      db: db,
+      tableName: kErrorsTableName,
+      columnName: kColorColumn,
+      columnDefinition:
+          'INTEGER NOT NULL DEFAULT 4294922834',
+    );
+
+    await _addColumnIfMissing(
+      db: db,
+      tableName: kErrorsTableName,
+      columnName: kRecordeColumn,
+      columnDefinition: 'TEXT',
+    );
+  }
+
+  Future<void> _addColumnIfMissing({
+    required sqlDatabase.Database db,
+    required String tableName,
+    required String columnName,
+    required String columnDefinition,
+  }) async {
+    final columns = await db.rawQuery(
+      'PRAGMA table_info($tableName)',
+    );
+
+    final exists = columns.any(
+      (column) => column['name'] == columnName,
+    );
+
+    if (!exists) {
+      await db.execute('''
+        ALTER TABLE $tableName
+        ADD COLUMN $columnName $columnDefinition
+      ''');
+    }
   }
 
   @override
@@ -87,11 +148,13 @@ class MySqlDataBase extends CRUD {
     required String ColumnIDName,
   }) async {
     final db = await getDatabase();
-    int deleted = await db!.delete(
+
+    final deleted = await db!.delete(
       tableName,
-      where: "$ColumnIDName = ?",
+      where: '$ColumnIDName = ?',
       whereArgs: [id],
     );
+
     return deleted > 0;
   }
 
@@ -101,8 +164,24 @@ class MySqlDataBase extends CRUD {
     required Map<String, dynamic> values,
   }) async {
     final db = await getDatabase();
-    int inserted = await db!.insert(tableName, values);
-    return inserted > 0;
+
+    try {
+      final inserted = await db!.insert(
+        tableName,
+        values,
+      );
+
+      print('DATABASE INSERT ID: $inserted');
+      print('DATABASE INSERT TABLE: $tableName');
+      print('DATABASE INSERT VALUES: $values');
+
+      return inserted > 0;
+    } catch (e, stackTrace) {
+      print('DATABASE INSERT ERROR: $e');
+      print(stackTrace);
+
+      rethrow;
+    }
   }
 
   Future<int> insertReturnedId({
@@ -110,7 +189,21 @@ class MySqlDataBase extends CRUD {
     required Map<String, dynamic> values,
   }) async {
     final db = await getDatabase();
-    return await db!.insert(tableName, values);
+
+    try {
+      final id = await db!.insert(
+        tableName,
+        values,
+      );
+
+      print('DATABASE INSERT ID: $id');
+      return id;
+    } catch (e, stackTrace) {
+      print('DATABASE INSERT ERROR: $e');
+      print(stackTrace);
+
+      rethrow;
+    }
   }
 
   @override
@@ -119,11 +212,15 @@ class MySqlDataBase extends CRUD {
     required String? where,
   }) async {
     final db = await getDatabase();
+
     if (where == null) {
       return await db!.query(tableName);
-    } else {
-      return await db!.query(tableName, where: where);
     }
+
+    return await db!.query(
+      tableName,
+      where: where,
+    );
   }
 
   @override
@@ -134,12 +231,14 @@ class MySqlDataBase extends CRUD {
     required Map<String, dynamic> values,
   }) async {
     final db = await getDatabase();
-    int updated = await db!.update(
+
+    final updated = await db!.update(
       tableName,
       values,
-      where: "$ColumnIDName = ?",
+      where: '$ColumnIDName = ?',
       whereArgs: [id],
     );
+
     return updated > 0;
   }
 
@@ -149,6 +248,10 @@ class MySqlDataBase extends CRUD {
     List<Object?>? arguments,
   }) async {
     final db = await getDatabase();
-    return await db!.rawQuery(query, arguments);
+
+    return await db!.rawQuery(
+      query,
+      arguments,
+    );
   }
 }

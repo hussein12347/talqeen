@@ -1,5 +1,5 @@
-import 'package:elda3ia_tour/const/constant.dart';
-import 'package:elda3ia_tour/core/utls/functions/convert_to_arabic.dart';
+import 'package:talqeen/const/constant.dart';
+import 'package:talqeen/core/utls/functions/convert_to_arabic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -27,7 +27,7 @@ class SurahListTile extends StatelessWidget {
     final delayMS = 50 * (animationIndex % 15);
 
     return Container(
-      margin: const EdgeInsets.symmetric( vertical: 4),
+      margin: const EdgeInsets.symmetric(vertical: 4),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(12),
@@ -38,7 +38,6 @@ class SurahListTile extends StatelessWidget {
             offset: const Offset(0, 2),
           ),
         ],
-
       ),
       child: ListTile(
         leading: Stack(
@@ -46,10 +45,15 @@ class SurahListTile extends StatelessWidget {
           children: [
             SvgPicture.asset(
               R.assetsImagesSvgQuranNumberSvg,
-              colorFilter: ColorFilter.mode(Theme.of(context).colorScheme.secondary, BlendMode.srcIn),
+              colorFilter: ColorFilter.mode(
+                Theme.of(context).colorScheme.secondary,
+                BlendMode.srcIn,
+              ),
             ),
             Text(
-              LanguageHelper.isArabic() ? ConvertToArabic.convertToArabicNumber(surah) : "$surah",
+              LanguageHelper.isArabic()
+                  ? ConvertToArabic.convertToArabicNumber(surah)
+                  : "$surah",
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
@@ -79,12 +83,12 @@ class SurahListTile extends StatelessWidget {
           ),
         ),
         onTap: () {
-          context.push(kQuranPageViewRoute, extra: {
-            "surahNumber": surah,
-            "pageNumber": null
-          });
+          context.push(
+            kQuranPageViewRoute,
+            extra: {"surahNumber": surah, "pageNumber": null},
+          );
         },
-      )
+      ),
     ).animateBottomToTop(delay: Duration(milliseconds: delayMS));
   }
 }

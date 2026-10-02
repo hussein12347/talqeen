@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:elda3ia_tour/features/quran/data/models/audio_model.dart';
-import 'package:elda3ia_tour/features/quran/presentation/manger/quran/quran_cubit.dart';
-import 'package:elda3ia_tour/features/quran/presentation/views/widgets/SurahAudioPlayer.dart';
-import 'package:elda3ia_tour/features/quran/presentation/views/widgets/shared_widgets/recitation_bottom_bar.dart';
+import 'package:talqeen/features/quran/data/models/audio_model.dart';
+import 'package:talqeen/features/quran/presentation/manger/quran/quran_cubit.dart';
+import 'package:talqeen/features/quran/presentation/views/widgets/SurahAudioPlayer.dart';
+import 'package:talqeen/features/quran/presentation/views/widgets/shared_widgets/recitation_bottom_bar.dart';
 
 class QuranPageBottomBar extends StatelessWidget {
   final bool isPlayerVisible;
@@ -37,10 +37,7 @@ class QuranPageBottomBar extends StatelessWidget {
                 );
               },
             ),
-            SurahAudioPlayer(
-              audios: audios,
-              isVisible: isPlayerVisible,
-            ),
+            SurahAudioPlayer(audios: audios, isVisible: isPlayerVisible),
           ],
         ),
       ),

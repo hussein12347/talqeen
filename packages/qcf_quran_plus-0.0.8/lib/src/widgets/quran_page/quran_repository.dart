@@ -77,7 +77,7 @@ _LoadResult _loadAndComputeOffsets(int count) {
   final offsets = <int, Map<int, Map<String, int>>>{};
   final runningCounts = <String, int>{};
   final wordSplitRegex = RegExp(r'\s+');
-  final digitsRegex = RegExp(r'^[\d٠-٩]+$');
+final digitsRegex = RegExp(r'^[\d٠-٩۩۞ۤ\u06D6-\u06DC\u06DE\u06E4\u06E9]+$');
 
   for (int p = 0; p < pages.length; p++) {
     final page = pages[p];

@@ -1,4 +1,4 @@
-import 'package:elda3ia_tour/core/utls/styles/size_config.dart';
+import 'package:talqeen/core/utls/styles/size_config.dart';
 import 'package:flutter/material.dart';
 
 /// A centralized typography configuration class for the application.
@@ -7,17 +7,16 @@ import 'package:flutter/material.dart';
 /// It automatically adjusts font sizes based on the screen width and adapts
 /// the text color according to the current theme (Light or Dark mode).
 abstract class AppStyles {
-
   /// Core private method to generate a consistent [TextStyle].
   ///
   /// Applies the 'Cairo' font family, calculates the responsive font size,
   /// and automatically switches colors based on the theme's brightness.
   static TextStyle _generateStyle(
-      BuildContext context, {
-        required double fontSize,
-        required FontWeight fontWeight,
-        Color? color,
-      }) {
+    BuildContext context, {
+    required double fontSize,
+    required FontWeight fontWeight,
+    Color? color,
+  }) {
     return TextStyle(
       fontFamily: 'Cairo',
       fontSize: getResponsiveFontSize(context, fontSize: fontSize),
@@ -33,92 +32,212 @@ abstract class AppStyles {
   // Regular Styles (FontWeight.w400)
   // ==========================================
   static TextStyle regular12(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 12, fontWeight: FontWeight.w400, color: color);
+      _generateStyle(
+        context,
+        fontSize: 12,
+        fontWeight: FontWeight.w400,
+        color: color,
+      );
 
   static TextStyle regular14(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 14, fontWeight: FontWeight.w400, color: color);
+      _generateStyle(
+        context,
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+        color: color,
+      );
 
   static TextStyle regular16(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 16, fontWeight: FontWeight.w400, color: color);
+      _generateStyle(
+        context,
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+        color: color,
+      );
 
   static TextStyle regular18(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 18, fontWeight: FontWeight.w400, color: color);
+      _generateStyle(
+        context,
+        fontSize: 18,
+        fontWeight: FontWeight.w400,
+        color: color,
+      );
 
   static TextStyle regular20(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 20, fontWeight: FontWeight.w400, color: color);
+      _generateStyle(
+        context,
+        fontSize: 20,
+        fontWeight: FontWeight.w400,
+        color: color,
+      );
 
   static TextStyle regular24(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 24, fontWeight: FontWeight.w400, color: color);
+      _generateStyle(
+        context,
+        fontSize: 24,
+        fontWeight: FontWeight.w400,
+        color: color,
+      );
 
   static TextStyle regular28(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 28, fontWeight: FontWeight.w400, color: color);
+      _generateStyle(
+        context,
+        fontSize: 28,
+        fontWeight: FontWeight.w400,
+        color: color,
+      );
 
   // ==========================================
   // Medium Styles (FontWeight.w500)
   // ==========================================
   static TextStyle medium14(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 14, fontWeight: FontWeight.w500, color: color);
+      _generateStyle(
+        context,
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        color: color,
+      );
 
   static TextStyle medium16(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 16, fontWeight: FontWeight.w500, color: color);
+      _generateStyle(
+        context,
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+        color: color,
+      );
 
   static TextStyle medium18(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 18, fontWeight: FontWeight.w500, color: color);
+      _generateStyle(
+        context,
+        fontSize: 18,
+        fontWeight: FontWeight.w500,
+        color: color,
+      );
 
   static TextStyle medium20(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 20, fontWeight: FontWeight.w500, color: color);
+      _generateStyle(
+        context,
+        fontSize: 20,
+        fontWeight: FontWeight.w500,
+        color: color,
+      );
 
   static TextStyle medium24(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 24, fontWeight: FontWeight.w500, color: color);
+      _generateStyle(
+        context,
+        fontSize: 24,
+        fontWeight: FontWeight.w500,
+        color: color,
+      );
 
   static TextStyle medium29(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 29, fontWeight: FontWeight.w500, color: color);
+      _generateStyle(
+        context,
+        fontSize: 29,
+        fontWeight: FontWeight.w500,
+        color: color,
+      );
 
   // ==========================================
   // SemiBold Styles (FontWeight.w600)
   // ==========================================
   static TextStyle semiBold14(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 14, fontWeight: FontWeight.w600, color: color);
+      _generateStyle(
+        context,
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        color: color,
+      );
 
   static TextStyle semiBold16(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 16, fontWeight: FontWeight.w600, color: color);
+      _generateStyle(
+        context,
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: color,
+      );
 
   static TextStyle semiBold18(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 18, fontWeight: FontWeight.w600, color: color);
+      _generateStyle(
+        context,
+        fontSize: 18,
+        fontWeight: FontWeight.w600,
+        color: color,
+      );
 
   static TextStyle semiBold20(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 20, fontWeight: FontWeight.w600, color: color);
+      _generateStyle(
+        context,
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+        color: color,
+      );
 
   static TextStyle semiBold24(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 24, fontWeight: FontWeight.w600, color: color);
+      _generateStyle(
+        context,
+        fontSize: 24,
+        fontWeight: FontWeight.w600,
+        color: color,
+      );
 
   static TextStyle semiBold28(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 28, fontWeight: FontWeight.w600, color: color);
+      _generateStyle(
+        context,
+        fontSize: 28,
+        fontWeight: FontWeight.w600,
+        color: color,
+      );
 
   static TextStyle semiBold32(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 32, fontWeight: FontWeight.w600, color: color);
+      _generateStyle(
+        context,
+        fontSize: 32,
+        fontWeight: FontWeight.w600,
+        color: color,
+      );
 
   // ==========================================
   // Bold Styles (FontWeight.w700)
   // ==========================================
   static TextStyle bold16(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 16, fontWeight: FontWeight.w700, color: color ?? Theme.of(context).colorScheme.primary);
+      _generateStyle(
+        context,
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+        color: color ?? Theme.of(context).colorScheme.primary,
+      );
 
   static TextStyle bold20(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 20, fontWeight: FontWeight.w700, color: color);
+      _generateStyle(
+        context,
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+        color: color,
+      );
 
   static TextStyle bold24(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 24, fontWeight: FontWeight.w700, color: color);
+      _generateStyle(
+        context,
+        fontSize: 24,
+        fontWeight: FontWeight.w700,
+        color: color,
+      );
 
   static TextStyle bold32(BuildContext context, {Color? color}) =>
-      _generateStyle(context, fontSize: 32, fontWeight: FontWeight.w700, color: color);
+      _generateStyle(
+        context,
+        fontSize: 32,
+        fontWeight: FontWeight.w700,
+        color: color,
+      );
 
   /// An alternative base style generator without the color parameter.
   static TextStyle _baseStyle(
-      BuildContext context, {
-        required double fontSize,
-        required FontWeight fontWeight,
-      }) {
+    BuildContext context, {
+    required double fontSize,
+    required FontWeight fontWeight,
+  }) {
     return TextStyle(
       fontFamily: 'Cairo',
       fontSize: getResponsiveFontSize(context, fontSize: fontSize),

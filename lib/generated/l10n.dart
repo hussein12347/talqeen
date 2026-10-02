@@ -1879,6 +1879,506 @@ class S {
       args: [],
     );
   }
+
+  /// `Start Memorization Session`
+  String get startMemorizationSession {
+    return Intl.message(
+      'Start Memorization Session',
+      name: 'startMemorizationSession',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `End Recitation Session`
+  String get endMemorizationSession {
+    return Intl.message(
+      'End Recitation Session',
+      name: 'endMemorizationSession',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share Recitation Session`
+  String get shareMemorizationSession {
+    return Intl.message(
+      'Share Recitation Session',
+      name: 'shareMemorizationSession',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save Recitation Session`
+  String get saveMemorizationSession {
+    return Intl.message(
+      'Save Recitation Session',
+      name: 'saveMemorizationSession',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manual Error`
+  String get manual_error {
+    return Intl.message(
+      'Manual Error',
+      name: 'manual_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A note was added to this word`
+  String get manual_error_added {
+    return Intl.message(
+      'A note was added to this word',
+      name: 'manual_error_added',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cursor`
+  String get cursor_tool {
+    return Intl.message(
+      'Cursor',
+      name: 'cursor_tool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Clear All`
+  String get delete_tool {
+    return Intl.message(
+      'Clear All',
+      name: 'delete_tool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Eraser`
+  String get eraser_tool {
+    return Intl.message(
+      'Eraser',
+      name: 'eraser_tool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pan Tool`
+  String get hand_pointer_tool {
+    return Intl.message(
+      'Pan Tool',
+      name: 'hand_pointer_tool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pen`
+  String get penTool {
+    return Intl.message(
+      'Pen',
+      name: 'penTool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Highlighter`
+  String get highlighter_tool {
+    return Intl.message(
+      'Highlighter',
+      name: 'highlighter_tool',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose Color`
+  String get choose_color {
+    return Intl.message(
+      'Choose Color',
+      name: 'choose_color',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `done`
+  String get done {
+    return Intl.message(
+      'done',
+      name: 'done',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Recording voice note`
+  String get recording_voice_note {
+    return Intl.message(
+      'Recording voice note',
+      name: 'recording_voice_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Voice recording`
+  String get audio_recording {
+    return Intl.message(
+      'Voice recording',
+      name: 'audio_recording',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add voice recording`
+  String get add_audio_recording {
+    return Intl.message(
+      'Add voice recording',
+      name: 'add_audio_recording',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share Lesson`
+  String get share_lesson_title {
+    return Intl.message(
+      'Share Lesson',
+      name: 'share_lesson_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create a file containing the lesson notes and voice recordings to send to the student.`
+  String get share_lesson_description {
+    return Intl.message(
+      'Create a file containing the lesson notes and voice recordings to send to the student.',
+      name: 'share_lesson_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lesson title`
+  String get lesson_title_label {
+    return Intl.message(
+      'Lesson title',
+      name: 'lesson_title_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Example: Surah An-Nur Lesson`
+  String get lesson_title_hint {
+    return Intl.message(
+      'Example: Surah An-Nur Lesson',
+      name: 'lesson_title_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The lesson notes and voice recordings will be included in the lesson file.`
+  String get share_lesson_info {
+    return Intl.message(
+      'The lesson notes and voice recordings will be included in the lesson file.',
+      name: 'share_lesson_info',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create File`
+  String get create_lesson_file {
+    return Intl.message(
+      'Create File',
+      name: 'create_lesson_file',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save location`
+  String get lesson_save_location {
+    return Intl.message(
+      'Save location',
+      name: 'lesson_save_location',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `App default folder`
+  String get default_save_location {
+    return Intl.message(
+      'App default folder',
+      name: 'default_save_location',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Create & Share`
+  String get create_and_share {
+    return Intl.message(
+      'Create & Share',
+      name: 'create_and_share',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the lesson title first`
+  String get enter_lesson_title {
+    return Intl.message(
+      'Enter the lesson title first',
+      name: 'enter_lesson_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to create the lesson file`
+  String get lesson_file_creation_failed {
+    return Intl.message(
+      'Failed to create the lesson file',
+      name: 'lesson_file_creation_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to save the lesson file to the selected location`
+  String get lesson_file_save_failed {
+    return Intl.message(
+      'Failed to save the lesson file to the selected location',
+      name: 'lesson_file_save_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Import Lesson`
+  String get import_lesson_title {
+    return Intl.message(
+      'Import Lesson',
+      name: 'import_lesson_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select a Talqeen lesson file to import the notes and recordings associated with it.`
+  String get import_lesson_description {
+    return Intl.message(
+      'Select a Talqeen lesson file to import the notes and recordings associated with it.',
+      name: 'import_lesson_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lesson File`
+  String get lesson_file_label {
+    return Intl.message(
+      'Lesson File',
+      name: 'lesson_file_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No file selected`
+  String get no_lesson_file_selected {
+    return Intl.message(
+      'No file selected',
+      name: 'no_lesson_file_selected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Select the lesson file first`
+  String get select_lesson_file {
+    return Intl.message(
+      'Select the lesson file first',
+      name: 'select_lesson_file',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Import Lesson`
+  String get import_lesson {
+    return Intl.message(
+      'Import Lesson',
+      name: 'import_lesson',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The file must have the .talqeen extension and be created from the Talqeen app.`
+  String get import_lesson_info {
+    return Intl.message(
+      'The file must have the .talqeen extension and be created from the Talqeen app.',
+      name: 'import_lesson_info',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid lesson file.`
+  String get lesson_file_invalid {
+    return Intl.message(
+      'Invalid lesson file.',
+      name: 'lesson_file_invalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to select the lesson file.`
+  String get lesson_file_selection_failed {
+    return Intl.message(
+      'Failed to select the lesson file.',
+      name: 'lesson_file_selection_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to import lesson, please check the file.`
+  String get lesson_import_failed {
+    return Intl.message(
+      'Failed to import lesson, please check the file.',
+      name: 'lesson_import_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lesson imported successfully.`
+  String get lesson_import_success {
+    return Intl.message(
+      'Lesson imported successfully.',
+      name: 'lesson_import_success',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save to device`
+  String get save_to_device {
+    return Intl.message(
+      'Save to device',
+      name: 'save_to_device',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share`
+  String get share_now {
+    return Intl.message(
+      'Share',
+      name: 'share_now',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lesson saved successfully`
+  String get lesson_saved_successfully {
+    return Intl.message(
+      'Lesson saved successfully',
+      name: 'lesson_saved_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save cancelled`
+  String get lesson_save_cancelled {
+    return Intl.message(
+      'Save cancelled',
+      name: 'lesson_save_cancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Importing lesson...`
+  String get importing_lesson {
+    return Intl.message(
+      'Importing lesson...',
+      name: 'importing_lesson',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose lesson file`
+  String get choose_lesson_file {
+    return Intl.message(
+      'Choose lesson file',
+      name: 'choose_lesson_file',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lesson imported successfully`
+  String get lesson_imported_successfully {
+    return Intl.message(
+      'Lesson imported successfully',
+      name: 'lesson_imported_successfully',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Error Recording`
+  String get error_recording {
+    return Intl.message(
+      'Error Recording',
+      name: 'error_recording',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Play Recording`
+  String get play_recording {
+    return Intl.message(
+      'Play Recording',
+      name: 'play_recording',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Failed to play the recording`
+  String get recording_playback_failed {
+    return Intl.message(
+      'Failed to play the recording',
+      name: 'recording_playback_failed',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -1,4 +1,4 @@
-import 'package:elda3ia_tour/const/constant.dart';
+import 'package:talqeen/const/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../../generated/l10n.dart';
@@ -22,7 +22,7 @@ class DownloadsSection extends StatelessWidget {
           Icons.arrow_forward_ios_rounded,
           color: Theme.of(context).colorScheme.primary,
         ),
-        onTap:()=> context.push(kDownloadsRoute),
+        onTap: () => context.push(kDownloadsRoute),
       ),
     );
   }

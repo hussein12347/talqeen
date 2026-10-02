@@ -1,20 +1,20 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:recite_quran/recite_quran.dart';
-import 'package:elda3ia_tour/core/utls/functions/is_arabic.dart';
-import 'package:elda3ia_tour/generated/l10n.dart';
-import 'package:elda3ia_tour/features/quran/presentation/manger/quran/quran_cubit.dart';
-import 'package:elda3ia_tour/features/quran/data/models/error_bookmark_model.dart';
-import 'package:elda3ia_tour/core/utls/functions/show_message.dart';
+import 'package:talqeen/core/utls/functions/is_arabic.dart';
+import 'package:talqeen/generated/l10n.dart';
+import 'package:talqeen/features/quran/presentation/manger/quran/quran_cubit.dart';
+import 'package:talqeen/features/quran/data/models/error_bookmark_model.dart';
+import 'package:talqeen/core/utls/functions/show_message.dart';
 
 import '../../../../../core/utls/audio_state/audio_cubit.dart';
 import '../../../../../core/utls/audio_state/audio_state.dart';
 
-/// Represents a single pronunciation or tajweed error extracted from the Quran analysis.
 class ErrorItem {
   final String errorType;
   final String speechErrorType;
@@ -55,8 +55,12 @@ class ErrorItem {
       speechErrorType: json['speechErrorType'] ?? '',
       expectedPh: json['expectedPh'] ?? '',
       predictedPh: json['predictedPh'] ?? '',
-      expectedDuration: json['expectedDuration'],
-      actualDuration: json['actualDuration'],
+      expectedDuration: json['expectedDuration'] == null
+          ? null
+          : (json['expectedDuration'] as num).toDouble(),
+      actualDuration: json['actualDuration'] == null
+          ? null
+          : (json['actualDuration'] as num).toDouble(),
       ruleNameAr: json['ruleNameAr'] ?? '',
       ruleNameEn: json['ruleNameEn'] ?? '',
     );
@@ -76,8 +80,6 @@ class ErrorItem {
   }
 }
 
-/// Displays the full diagnostic information for a Quran word including audio playback,
-/// bookmark actions, and a categorized list of detected pronunciation issues.
 class ErrorDetailDialog extends StatelessWidget {
   final int surahNumber;
   final int verseNumber;
@@ -86,7 +88,7 @@ class ErrorDetailDialog extends StatelessWidget {
   final List<ErrorItem> errors;
   final VoidCallback? onRetry;
   final String audioUrl;
-
+  final String? recorde;
   const ErrorDetailDialog({
     super.key,
     required this.surahNumber,
@@ -96,9 +98,17 @@ class ErrorDetailDialog extends StatelessWidget {
     required this.errors,
     this.onRetry,
     this.audioUrl = 'https://cdn.islamic.app/quran/audio-word/1/1/1.mp3',
+    this.recorde,
   });
+  bool get hasManualError => errors.any((error) => error.errorType == 'manual');
+  bool get hasRecorde {
+    final path = recorde;
+    if (path == null || path.trim().isEmpty) {
+      return false;
+    }
+    return File(path.trim()).existsSync();
+  }
 
-  /// Shows the bottom sheet containing the word and all detected errors.
   static void show(
     BuildContext context, {
     required int surahNumber,
@@ -108,24 +118,26 @@ class ErrorDetailDialog extends StatelessWidget {
     required List<ErrorItem> errors,
     VoidCallback? onRetry,
     String? audioUrl,
+    String? recorde,
   }) {
-    if (errors.isEmpty) return;
+    if (errors.isEmpty) {
+      return;
+    }
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      builder: (_) => 
-        ErrorDetailDialog(
-          surahNumber: surahNumber,
-          verseNumber: verseNumber,
-          wordIndex: wordIndex,
-          word: word,
-          errors: errors,
-          onRetry: onRetry,
-          audioUrl:
-              audioUrl ?? 'https://cdn.islamic.app/quran/audio-word/1/1/1.mp3',
-        ),
-      
+      builder: (_) => ErrorDetailDialog(
+        surahNumber: surahNumber,
+        verseNumber: verseNumber,
+        wordIndex: wordIndex,
+        word: word,
+        errors: errors,
+        onRetry: onRetry,
+        audioUrl:
+            audioUrl ?? 'https://cdn.islamic.app/quran/audio-word/1/1/1.mp3',
+        recorde: recorde,
+      ),
     );
   }
 
@@ -213,6 +225,7 @@ class ErrorDetailDialog extends StatelessWidget {
                               final errorBookmarks = context
                                   .read<QuranCubit>()
                                   .errorBookmarks;
+
                               final currentErrorsJson = jsonEncode(
                                 errors.map((e) => e.toJson()).toList(),
                               );
@@ -229,18 +242,30 @@ class ErrorDetailDialog extends StatelessWidget {
                               final isSameError =
                                   existingError != null &&
                                   existingError.errorsData == currentErrorsJson;
+
                               final hasDifferentError =
                                   existingError != null && !isSameError;
 
                               return IconButton(
                                 onPressed: () {
                                   if (isSameError) {
-                                    if (existingError.id != null) {
-                                      context
-                                          .read<QuranCubit>()
-                                          .deleteErrorBookmark(
-                                            existingError.id!,
+                                    final cubit = context.read<QuranCubit>();
+
+                                    if (hasManualError &&
+                                        cubit.isMemorizationSession) {
+                                      cubit
+                                          .removeErrorBookmarkFromMemorizationSession(
+                                            existingError,
                                           );
+
+                                      SnackbarHelper.showSuccess(
+                                        s.error_deleted_successfully,
+                                      );
+                                    } else if (existingError.id != null) {
+                                      cubit.deleteErrorBookmark(
+                                        existingError.id!,
+                                      );
+
                                       SnackbarHelper.showSuccess(
                                         s.error_deleted_successfully,
                                       );
@@ -257,15 +282,27 @@ class ErrorDetailDialog extends StatelessWidget {
                                           existingError?.createdAt ??
                                           DateTime.now().toIso8601String(),
                                     );
-                                    context
-                                        .read<QuranCubit>()
-                                        .addOrUpdateErrorBookmark(errorModel);
+
+                                    final cubit = context.read<QuranCubit>();
+
+                                    if (cubit.isMemorizationSession &&
+                                        hasManualError) {
+                                      cubit
+                                          .addErrorBookmarkToMemorizationSession(
+                                            errorModel,
+                                          );
+                                    } else {
+                                      cubit.addOrUpdateErrorBookmark(
+                                        errorModel,
+                                      );
+                                    }
                                     SnackbarHelper.showSuccess(
                                       hasDifferentError
                                           ? s.error_updated_successfully
                                           : s.error_saved_successfully,
                                     );
                                   }
+                                  Navigator.pop(context);
                                 },
                                 tooltip: isSameError
                                     ? s.delete_error
@@ -291,18 +328,113 @@ class ErrorDetailDialog extends StatelessWidget {
                           ),
 
                           const SizedBox(width: 8),
+                          if (hasRecorde) ...[
+                            BlocBuilder<AudioCubit, AudioState>(
+                              builder: (context, audioState) {
+                                final recordePath = recorde!.trim();
 
+                                final isCurrentAudio =
+                                    audioState.currentMediaItem?.id ==
+                                    recordePath;
+
+                                final isPlaying =
+                                    isCurrentAudio &&
+                                    audioState.isPlaying &&
+                                    audioState.processingState !=
+                                        ProcessingState.completed;
+
+                                final isLoading =
+                                    isCurrentAudio &&
+                                    (audioState.processingState ==
+                                            ProcessingState.loading ||
+                                        audioState.processingState ==
+                                            ProcessingState.buffering);
+
+                                return IconButton(
+                                  onPressed: () {
+                                    final cubit = context.read<AudioCubit>();
+
+                                    if (isPlaying) {
+                                      cubit.pause();
+                                      return;
+                                    }
+
+                                    if (isLoading) {
+                                      return;
+                                    }
+
+                                    try {
+                                      cubit.playAudio(
+                                        AudioSource.file(
+                                          recordePath,
+                                          tag: MediaItem(
+                                            id: recordePath,
+                                            title: word,
+                                            album: s.error_recording,
+                                          ),
+                                        ),
+                                      );
+                                    } catch (e, stackTrace) {
+                                      debugPrint(
+                                        'PLAY ERROR RECORDING ERROR: $e',
+                                      );
+
+                                      debugPrintStack(stackTrace: stackTrace);
+
+                                      SnackbarHelper.showError(
+                                        s.recording_playback_failed,
+                                      );
+                                    }
+                                  },
+                                  tooltip: isPlaying
+                                      ? s.stop_audio
+                                      : s.play_recording,
+                                  style: IconButton.styleFrom(
+                                    backgroundColor: Colors.redAccent
+                                        .withValues(alpha: 0.15),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10),
+                                    ),
+                                  ),
+                                  icon: isLoading
+                                      ? const SizedBox(
+                                          width: 20,
+                                          height: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: Colors.redAccent,
+                                          ),
+                                        )
+                                      : Icon(
+                                          isPlaying
+                                              ? Icons.stop_rounded
+                                              : Icons.mic_rounded,
+                                          color: Colors.redAccent,
+                                        ),
+                                );
+                              },
+                            ),
+                            const SizedBox(width: 8),
+                          ],
+
+                          const SizedBox(width: 8),
                           BlocBuilder<AudioCubit, AudioState>(
                             builder: (context, audioState) {
+                              final isCurrentAudio =
+                                  audioState.currentMediaItem?.id == audioUrl;
+
                               final isPlaying =
+                                  isCurrentAudio &&
                                   audioState.isPlaying &&
                                   audioState.processingState !=
                                       ProcessingState.completed;
+
                               final isLoading =
-                                  audioState.processingState ==
-                                      ProcessingState.loading ||
-                                  audioState.processingState ==
-                                      ProcessingState.buffering;
+                                  isCurrentAudio &&
+                                  (audioState.processingState ==
+                                          ProcessingState.loading ||
+                                      audioState.processingState ==
+                                          ProcessingState.buffering);
 
                               return IconButton(
                                 onPressed: () {
@@ -313,28 +445,25 @@ class ErrorDetailDialog extends StatelessWidget {
                                     return;
                                   }
 
-                                  if (audioState.processingState ==
-                                          ProcessingState.idle ||
-                                      audioState.processingState ==
-                                          ProcessingState.completed) {
-                                    try {
-                                      cubit.playAudio(
-                                        AudioSource.uri(
-                                          Uri.parse(audioUrl),
-                                          tag: MediaItem(
-                                            id: audioUrl,
-                                            title: word,
-                                            album: s.correct_pronunciation,
-                                          ),
+                                  if (isLoading) {
+                                    return;
+                                  }
+
+                                  try {
+                                    cubit.playAudio(
+                                      AudioSource.uri(
+                                        Uri.parse(audioUrl),
+                                        tag: MediaItem(
+                                          id: audioUrl,
+                                          title: word,
+                                          album: s.correct_pronunciation,
                                         ),
-                                      );
-                                    } on Exception catch (e) {
-                                      SnackbarHelper.showError(
-                                        s.check_your_internet_connection,
-                                      );
-                                    }
-                                  } else {
-                                    cubit.resume();
+                                      ),
+                                    );
+                                  } on Exception {
+                                    SnackbarHelper.showError(
+                                      s.check_your_internet_connection,
+                                    );
                                   }
                                 },
                                 tooltip: isPlaying
@@ -369,7 +498,9 @@ class ErrorDetailDialog extends StatelessWidget {
                         ],
                       ),
                     ),
+
                     const SizedBox(height: 16),
+
                     ..._buildErrorCardsLayout(
                       errors,
                       theme,
@@ -385,7 +516,7 @@ class ErrorDetailDialog extends StatelessWidget {
               ),
             ),
 
-            if (onRetry != null)
+            if (onRetry != null && !hasManualError)
               SafeArea(
                 top: false,
                 child: Padding(
@@ -423,7 +554,6 @@ class ErrorDetailDialog extends StatelessWidget {
     );
   }
 
-  /// Normalizes the phonetic output to a readable Arabic-style representation.
   static String _cleanPhonetic(String input) {
     return input
         .replaceAll('\u06e5', 'و')
@@ -439,7 +569,6 @@ class ErrorDetailDialog extends StatelessWidget {
         .replaceAll('\u0640', '');
   }
 
-  /// Returns the action label associated with the detected pronunciation change.
   static String _actionBadge(String type, S s) {
     switch (type) {
       case 'delete':
@@ -453,7 +582,6 @@ class ErrorDetailDialog extends StatelessWidget {
     }
   }
 
-  /// Builds the card layout for one or more error entries.
   List<Widget> _buildErrorCardsLayout(
     List<ErrorItem> errors,
     ThemeData theme,
@@ -482,6 +610,7 @@ class ErrorDetailDialog extends StatelessWidget {
 
     final rows = <Widget>[];
     int i = 0;
+
     while (i < errors.length) {
       if (i + 1 < errors.length) {
         rows.add(
@@ -523,6 +652,7 @@ class ErrorDetailDialog extends StatelessWidget {
             ),
           ),
         );
+
         i += 2;
       } else {
         rows.add(
@@ -538,13 +668,14 @@ class ErrorDetailDialog extends StatelessWidget {
             isCompact: false,
           ),
         );
+
         i += 1;
       }
     }
+
     return rows;
   }
 
-  /// Renders a single card describing one detected error and its expected vs actual output.
   Widget _buildErrorCard(
     ErrorItem e,
     ThemeData theme,
@@ -557,20 +688,32 @@ class ErrorDetailDialog extends StatelessWidget {
     bool isCompact = false,
   }) {
     final expected = e.expectedPh.isEmpty ? '—' : _cleanPhonetic(e.expectedPh);
+
     final predicted = e.predictedPh.isEmpty
         ? '—'
         : _cleanPhonetic(e.predictedPh);
+
     final bool isDurationErr =
         e.expectedDuration != null && e.actualDuration != null;
 
+    final bool isManual = e.errorType == 'manual';
+
     String title;
-    IconData? icon;
+    IconData icon;
     Color accent;
     String desc;
 
-    if (e.errorType == 'tajweed') {
+    if (isManual) {
+      title = s.manual_error;
+      icon = Icons.edit_note_rounded;
+      accent = Colors.orangeAccent;
+
+      desc = e.predictedPh.isEmpty ? s.manual_error_added : e.predictedPh;
+    } else if (e.errorType == 'tajweed') {
       final ruleName = isAr ? e.ruleNameAr : e.ruleNameEn;
+
       title = ruleName.isEmpty ? s.tajweed_rule : ruleName;
+
       icon = Icons.gavel_rounded;
       accent = const Color(0xFFDAA520);
 
@@ -592,9 +735,10 @@ class ErrorDetailDialog extends StatelessWidget {
       accent = Colors.redAccent;
       desc = s.word_not_recognized_desc;
     } else {
-      title = (e.speechErrorType == 'insert')
+      title = e.speechErrorType == 'insert'
           ? s.extra_letter_added
           : s.pronunciation_error;
+
       icon = Icons.record_voice_over_rounded;
       accent = Colors.redAccent;
 
@@ -637,10 +781,8 @@ class ErrorDetailDialog extends StatelessWidget {
             ),
             child: Row(
               children: [
-                ...[
-                  Icon(icon, color: accent, size: isCompact ? 16 : 20),
-                  SizedBox(width: isCompact ? 6 : 10),
-                ],
+                Icon(icon, color: accent, size: isCompact ? 16 : 20),
+                SizedBox(width: isCompact ? 6 : 10),
                 Expanded(
                   child: Text(
                     title,
@@ -693,7 +835,8 @@ class ErrorDetailDialog extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: isCompact ? 8 : 12),
-                if (isDurationErr) ...[
+
+                if (isDurationErr && !isManual) ...[
                   _buildDurationBar(
                     e.expectedDuration!,
                     e.actualDuration!,
@@ -705,7 +848,9 @@ class ErrorDetailDialog extends StatelessWidget {
                   ),
                   SizedBox(height: isCompact ? 8 : 12),
                 ],
-                if (isDurationErr || e.errorType == 'tajweed') ...[
+
+                if (!isManual &&
+                    (isDurationErr || e.errorType == 'tajweed')) ...[
                   if (expected != '—' && expected.isNotEmpty)
                     Container(
                       width: double.infinity,
@@ -729,7 +874,7 @@ class ErrorDetailDialog extends StatelessWidget {
                         ),
                       ),
                     ),
-                ] else ...[
+                ] else if (!isManual) ...[
                   if (expected != '—' || predicted != '—')
                     Container(
                       padding: EdgeInsets.all(isCompact ? 8 : 12),
@@ -784,7 +929,6 @@ class ErrorDetailDialog extends StatelessWidget {
     );
   }
 
-  /// Builds a compact pronunciation field showing the expected and recorded phonetic output.
   Widget _buildPronunciationBox(
     String label,
     String word,
@@ -832,7 +976,6 @@ class ErrorDetailDialog extends StatelessWidget {
     );
   }
 
-  /// Displays a proportional duration comparison between the expected and actual recitation timings.
   Widget _buildDurationBar(
     double expected,
     double actual,
@@ -843,7 +986,9 @@ class ErrorDetailDialog extends StatelessWidget {
     bool isCompact = false,
   }) {
     final ratio = (actual / expected).clamp(0.0, 1.0);
+
     final isTooShort = actual < expected;
+
     final color = isTooShort ? Colors.redAccent : Colors.green;
 
     return Container(
@@ -890,7 +1035,7 @@ class ErrorDetailDialog extends StatelessWidget {
                 children: [
                   Container(color: dividerColor.withValues(alpha: 0.2)),
                   FractionallySizedBox(
-                    widthFactor: ratio,
+                    widthFactor: ratio.toDouble(),
                     child: Container(
                       decoration: BoxDecoration(
                         color: color,

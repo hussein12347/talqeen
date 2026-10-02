@@ -2,8 +2,9 @@
 
 import 'package:flutter/material.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart';
-import 'package:elda3ia_tour/features/quran/presentation/manger/quran/quran_cubit.dart';
+import 'package:talqeen/features/quran/presentation/manger/quran/quran_cubit.dart';
 import 'package:qcf_quran_plus/src/data/quran_data.dart';
+
 class WordHighlightBuilder {
   final Map<int, int> _ayahWordCounts = {};
   final List<WordHighlight> _hiddenHighlightsCache = [];
@@ -15,7 +16,9 @@ class WordHighlightBuilder {
     _ayahWordCounts.clear();
     _hiddenHighlightsCache.clear();
 
-    final nonWordRegex = RegExp(r'^[\d٠-٩۩۞ۤ\u06D6-\u06DC\u06DE\u06E4\u06E9]+$');
+    final nonWordRegex = RegExp(
+      r'^[\d٠-٩۩۞ۤ\u06D6-\u06DC\u06DE\u06E4\u06E9]+$',
+    );
     final ayahs = quran.where((a) => a['sora'] == surah).toList();
 
     for (final a in ayahs) {
@@ -28,12 +31,14 @@ class WordHighlightBuilder {
 
       _ayahWordCounts[v] = count;
       for (int i = 0; i < count; i++) {
-        _hiddenHighlightsCache.add(WordHighlight(
-          surah: surah,
-          verseNumber: v,
-          wordIndex: i,
-          textColor: Colors.transparent,
-        ));
+        _hiddenHighlightsCache.add(
+          WordHighlight(
+            surah: surah,
+            verseNumber: v,
+            wordIndex: i,
+            textColor: Colors.transparent,
+          ),
+        );
       }
     }
   }
@@ -43,13 +48,14 @@ class WordHighlightBuilder {
 
     // Error bookmarks
     for (final err in cubit.errorBookmarks) {
-      map['${err.surahNumber}-${err.verseNumber}-${err.wordIndex}'] = WordHighlight(
-        surah: err.surahNumber,
-        verseNumber: err.verseNumber,
-        wordIndex: err.wordIndex,
-        backgroundColor: Colors.purpleAccent.withValues(alpha: 0.2),
-        textColor: null,
-      );
+      map['${err.surahNumber}-${err.verseNumber}-${err.wordIndex}'] =
+          WordHighlight(
+            surah: err.surahNumber,
+            verseNumber: err.verseNumber,
+            wordIndex: err.wordIndex,
+            backgroundColor: Color(err.color).withValues(alpha: 0.5),
+            textColor: null,
+          );
     }
 
     if (!cubit.isRecording) return map.values.toList();

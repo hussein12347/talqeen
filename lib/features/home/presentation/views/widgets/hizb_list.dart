@@ -1,5 +1,5 @@
-import 'package:elda3ia_tour/core/utls/functions/is_arabic.dart';
-import 'package:elda3ia_tour/features/home/presentation/views/widgets/quarter_painter.dart';
+import 'package:talqeen/core/utls/functions/is_arabic.dart';
+import 'package:talqeen/features/home/presentation/views/widgets/quarter_painter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -12,7 +12,6 @@ import '../../../../../core/utls/styles/app_styles.dart';
 import '../../../../../core/utls/widgets/app_animations.dart';
 import '../../../../../generated/l10n.dart';
 import '../../../data/models/hgizb_model.dart';
-
 
 class HizbList extends StatefulWidget {
   const HizbList({super.key});
@@ -109,7 +108,9 @@ class _HizbListState extends State<HizbList> {
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(15),
                 borderSide: BorderSide(
-                  color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.primary.withValues(alpha: 0.1),
                 ),
               ),
             ),
@@ -228,7 +229,11 @@ class _HizbListState extends State<HizbList> {
       onTap: () {
         context.push(
           kQuranPageViewRoute,
-          extra: {"surahNumber": surah, "pageNumber": page,"verseNumber":ayah},
+          extra: {
+            "surahNumber": surah,
+            "pageNumber": page,
+            "verseNumber": ayah,
+          },
         );
       },
     );

@@ -1,9 +1,8 @@
-import 'package:elda3ia_tour/core/utls/functions/is_arabic.dart';
+import 'package:talqeen/core/utls/functions/is_arabic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart';
-
 
 import '../../../../../const/constant.dart';
 import '../../../../../const/resource.dart';
@@ -57,13 +56,15 @@ class _JuzListState extends State<JuzList> {
       final int firstSurah = verses.keys.first;
       final int firstAyah = verses[firstSurah][0];
 
-      _allJuzs.add(JuzModel(
-        id: i + 1,
-        firstSurah: firstSurah,
-        firstAyah: firstAyah,
-        pageNumber: getPageNumber(firstSurah, firstAyah),
-        surahName: getSurahNameArabic(firstSurah),
-      ));
+      _allJuzs.add(
+        JuzModel(
+          id: i + 1,
+          firstSurah: firstSurah,
+          firstAyah: firstAyah,
+          pageNumber: getPageNumber(firstSurah, firstAyah),
+          surahName: getSurahNameArabic(firstSurah),
+        ),
+      );
     }
     _filteredJuzs = List.from(_allJuzs);
   }
@@ -91,7 +92,11 @@ class _JuzListState extends State<JuzList> {
   /// This ensures users searching with Arabic keyboards (e.g., '١') get correct results.
   String _toArabicNumbers(int number) {
     const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-    return number.toString().split('').map((d) => arabicDigits[int.parse(d)]).join('');
+    return number
+        .toString()
+        .split('')
+        .map((d) => arabicDigits[int.parse(d)])
+        .join('');
   }
 
   @override
@@ -107,7 +112,10 @@ class _JuzListState extends State<JuzList> {
             controller: _searchController,
             decoration: InputDecoration(
               hintText: S.of(context).search,
-              prefixIcon: Icon(Icons.search, color: Theme.of(context).colorScheme.primary),
+              prefixIcon: Icon(
+                Icons.search,
+                color: Theme.of(context).colorScheme.primary,
+              ),
               filled: true,
               fillColor: Theme.of(context).cardColor,
               border: OutlineInputBorder(
@@ -125,19 +133,19 @@ class _JuzListState extends State<JuzList> {
           child: _filteredJuzs.isEmpty
               ? Center(child: Text(S.of(context).no_results_found))
               : ListView.builder(
-            padding: const EdgeInsets.only(bottom: 20),
-            // Added +1 to inject a bottom spacer for BottomNavigationBar clearance
-            itemCount: _filteredJuzs.length + 1,
-            itemBuilder: (context, index) {
-              if (index >= _filteredJuzs.length) {
-                return const SizedBox(height: kBottomNavigationBarHeight);
-              }
-              return JuzTile(
-                juzItem: _filteredJuzs[index],
-                animationIndex: index,
-              );
-            },
-          ),
+                  padding: const EdgeInsets.only(bottom: 20),
+                  // Added +1 to inject a bottom spacer for BottomNavigationBar clearance
+                  itemCount: _filteredJuzs.length + 1,
+                  itemBuilder: (context, index) {
+                    if (index >= _filteredJuzs.length) {
+                      return const SizedBox(height: kBottomNavigationBarHeight);
+                    }
+                    return JuzTile(
+                      juzItem: _filteredJuzs[index],
+                      animationIndex: index,
+                    );
+                  },
+                ),
         ),
       ],
     );
@@ -173,7 +181,10 @@ class JuzTile extends StatelessWidget {
         elevation: 0.5,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
         child: ListTile(
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 8,
+          ),
           leading: _buildJuzNumber(context, juzItem.id, isAr),
           title: Text(
             "${S.of(context).juz} ${isAr ? ConvertToArabic.convertToArabicNumber(juzItem.id) : juzItem.id}",
@@ -190,10 +201,13 @@ class JuzTile extends StatelessWidget {
           ),
           onTap: () {
             // Navigate to the Quran reader page starting directly at this Juz
-            context.push(kQuranPageViewRoute, extra: {
-              "surahNumber": juzItem.firstSurah,
-              "pageNumber": juzItem.pageNumber
-            });
+            context.push(
+              kQuranPageViewRoute,
+              extra: {
+                "surahNumber": juzItem.firstSurah,
+                "pageNumber": juzItem.pageNumber,
+              },
+            );
           },
         ),
       ),

@@ -1,4 +1,4 @@
-import 'package:elda3ia_tour/core/utls/functions/show_message.dart';
+import 'package:talqeen/core/utls/functions/show_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart';
@@ -42,10 +42,7 @@ class _ReciterSurahsScreenState extends State<ReciterSurahsScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (context) {
-        return BatchDownloadBottomSheet(
-          audio: widget.audio,
-          isAr: isAr,
-        );
+        return BatchDownloadBottomSheet(audio: widget.audio, isAr: isAr);
       },
     );
   }
@@ -58,7 +55,10 @@ class _ReciterSurahsScreenState extends State<ReciterSurahsScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text(reciterName ?? '', style: const TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(
+          reciterName ?? '',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
         elevation: 0,
         centerTitle: true,
       ),
@@ -82,17 +82,23 @@ class _ReciterSurahsScreenState extends State<ReciterSurahsScreen> {
           }
         },
         builder: (context, state) {
-          if (isLoading) return const Center(child: CircularProgressIndicator());
+          if (isLoading) {
+            return const Center(child: CircularProgressIndicator());
+          }
 
           return Column(
             children: [
-    
               if (state is DownloadLoading || state is DownloadPaused)
                 _buildDownloadProgressBanner(context, state),
 
               Expanded(
                 child: ListView.builder(
-                  padding: const EdgeInsets.only(top: 12, bottom: 80, left: 16, right: 16),
+                  padding: const EdgeInsets.only(
+                    top: 12,
+                    bottom: 80,
+                    left: 16,
+                    right: 16,
+                  ),
                   itemCount: 114,
                   itemBuilder: (context, index) {
                     int surahNumber = index + 1;
@@ -101,7 +107,11 @@ class _ReciterSurahsScreenState extends State<ReciterSurahsScreen> {
                         : getSurahName(surahNumber);
 
                     int versesCount = getVerseCount(surahNumber);
-                    double progress = DownloadStatsHelper.getSurahProgress(widget.audio, surahNumber, downloadedFiles);
+                    double progress = DownloadStatsHelper.getSurahProgress(
+                      widget.audio,
+                      surahNumber,
+                      downloadedFiles,
+                    );
                     bool isFullyDownloaded = progress == 1.0;
 
                     return Container(
@@ -118,14 +128,19 @@ class _ReciterSurahsScreenState extends State<ReciterSurahsScreen> {
                         ],
                       ),
                       child: ListTile(
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 4,
+                        ),
                         leading: Container(
                           width: 45,
                           height: 45,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+                            color: Theme.of(
+                              context,
+                            ).primaryColor.withValues(alpha: 0.1),
                           ),
                           child: Text(
                             '$surahNumber',
@@ -135,17 +150,31 @@ class _ReciterSurahsScreenState extends State<ReciterSurahsScreen> {
                             ),
                           ),
                         ),
-                        title: Text(surahName, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                        subtitle: Text('$versesCount ${S.of(context).verses}', style: TextStyle(color: Colors.grey.shade600)),
+                        title: Text(
+                          surahName,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                        subtitle: Text(
+                          '$versesCount ${S.of(context).verses}',
+                          style: TextStyle(color: Colors.grey.shade600),
+                        ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (progress > 0 && progress < 1.0)
                               Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8.0,
+                                ),
                                 child: Text(
                                   '${(progress * 100).toInt()}%',
-                                  style: const TextStyle(color: Colors.orange, fontWeight: FontWeight.bold),
+                                  style: const TextStyle(
+                                    color: Colors.orange,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
 
@@ -153,26 +182,42 @@ class _ReciterSurahsScreenState extends State<ReciterSurahsScreen> {
                               icon: AnimatedSwitcher(
                                 duration: const Duration(milliseconds: 300),
                                 child: Icon(
-                                  isFullyDownloaded ? Icons.delete_outline_rounded : Icons.cloud_download_rounded,
+                                  isFullyDownloaded
+                                      ? Icons.delete_outline_rounded
+                                      : Icons.cloud_download_rounded,
                                   key: ValueKey(isFullyDownloaded),
-                                  color: isFullyDownloaded ? Colors.redAccent : Theme.of(context).primaryColor,
+                                  color: isFullyDownloaded
+                                      ? Colors.redAccent
+                                      : Theme.of(context).primaryColor,
                                   size: 28,
                                 ),
                               ),
                               onPressed: () {
                                 if (isFullyDownloaded) {
-                                  context.read<DownloadCubit>().deleteSurahRangeForVerse(
-                                      widget.audio, surahNumber - 1, surahNumber - 1);
+                                  context
+                                      .read<DownloadCubit>()
+                                      .deleteSurahRangeForVerse(
+                                        widget.audio,
+                                        surahNumber - 1,
+                                        surahNumber - 1,
+                                      );
                                 } else {
-                                  context.read<DownloadCubit>().downloadSurahRangeForVerse(
-                                      widget.audio, surahNumber - 1, surahNumber - 1);
+                                  context
+                                      .read<DownloadCubit>()
+                                      .downloadSurahRangeForVerse(
+                                        widget.audio,
+                                        surahNumber - 1,
+                                        surahNumber - 1,
+                                      );
                                 }
                               },
                             ),
                           ],
                         ),
                       ),
-                    ).animateBottomToTop(delay: Duration(milliseconds: (index % 10) * 30));
+                    ).animateBottomToTop(
+                      delay: Duration(milliseconds: (index % 10) * 30),
+                    );
                   },
                 ),
               ),
@@ -183,8 +228,10 @@ class _ReciterSurahsScreenState extends State<ReciterSurahsScreen> {
     );
   }
 
-
-  Widget _buildDownloadProgressBanner(BuildContext context, DownloadState state) {
+  Widget _buildDownloadProgressBanner(
+    BuildContext context,
+    DownloadState state,
+  ) {
     final double progress = state is DownloadLoading
         ? state.progress
         : (state is DownloadPaused ? state.progress : 0.0);
@@ -201,14 +248,18 @@ class _ReciterSurahsScreenState extends State<ReciterSurahsScreen> {
                 '${(progress * 100).toStringAsFixed(1)}%',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: isPaused ? Colors.orange : Theme.of(context).primaryColor,
+                  color: isPaused
+                      ? Colors.orange
+                      : Theme.of(context).primaryColor,
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: LinearProgressIndicator(
                   value: progress,
-                  backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.2),
+                  backgroundColor: Theme.of(
+                    context,
+                  ).primaryColor.withValues(alpha: 0.2),
                   valueColor: AlwaysStoppedAnimation<Color>(
                     isPaused ? Colors.orange : Theme.of(context).primaryColor,
                   ),
@@ -234,7 +285,11 @@ class _ReciterSurahsScreenState extends State<ReciterSurahsScreen> {
 
               // زر الإلغاء
               IconButton(
-                icon: const Icon(Icons.close_rounded, color: Colors.redAccent, size: 24),
+                icon: const Icon(
+                  Icons.close_rounded,
+                  color: Colors.redAccent,
+                  size: 24,
+                ),
                 onPressed: () {
                   context.read<DownloadCubit>().cancelDownload();
                 },
@@ -257,10 +312,15 @@ class BatchDownloadBottomSheet extends StatefulWidget {
   final AudioModel audio;
   final bool isAr;
 
-  const BatchDownloadBottomSheet({super.key, required this.audio, required this.isAr});
+  const BatchDownloadBottomSheet({
+    super.key,
+    required this.audio,
+    required this.isAr,
+  });
 
   @override
-  State<BatchDownloadBottomSheet> createState() => _BatchDownloadBottomSheetState();
+  State<BatchDownloadBottomSheet> createState() =>
+      _BatchDownloadBottomSheetState();
 }
 
 class _BatchDownloadBottomSheetState extends State<BatchDownloadBottomSheet> {
@@ -304,7 +364,8 @@ class _BatchDownloadBottomSheetState extends State<BatchDownloadBottomSheet> {
           _buildSurahDropdown(
             title: S.of(context).from_surah,
             value: startSurah,
-            maxLimit: endSurah, // Prevent selecting a start surah that comes after the end surah
+            maxLimit:
+                endSurah, // Prevent selecting a start surah that comes after the end surah
             onChanged: (val) {
               if (val != null) {
                 setState(() {
@@ -322,7 +383,8 @@ class _BatchDownloadBottomSheetState extends State<BatchDownloadBottomSheet> {
           _buildSurahDropdown(
             title: S.of(context).to_surah,
             value: endSurah,
-            minLimit: startSurah, // Prevent selecting an end surah that comes before the start surah
+            minLimit:
+                startSurah, // Prevent selecting an end surah that comes before the start surah
             onChanged: (val) {
               if (val != null) {
                 setState(() {
@@ -345,15 +407,18 @@ class _BatchDownloadBottomSheetState extends State<BatchDownloadBottomSheet> {
                 Navigator.pop(context); // Close bottom sheet
                 // Trigger batch download in the cubit
                 context.read<DownloadCubit>().downloadSurahRangeForVerse(
-                    widget.audio,
-                    startSurah - 1,
-                    endSurah - 1
+                  widget.audio,
+                  startSurah - 1,
+                  endSurah - 1,
                 );
               },
               icon: const Icon(Icons.cloud_download),
               label: Text(
                 S.of(context).start_download,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: Theme.of(context).primaryColor,
@@ -386,7 +451,10 @@ class _BatchDownloadBottomSheetState extends State<BatchDownloadBottomSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+        Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        ),
         const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -400,11 +468,16 @@ class _BatchDownloadBottomSheetState extends State<BatchDownloadBottomSheet> {
               value: value,
               dropdownColor: Theme.of(context).primaryColor,
               isExpanded: true,
-              icon: const Icon(Icons.keyboard_arrow_down_rounded, color: Colors.white),
+              icon: const Icon(
+                Icons.keyboard_arrow_down_rounded,
+                color: Colors.white,
+              ),
               style: const TextStyle(color: Colors.white),
               items: List.generate(114, (index) {
                 int surahNum = index + 1;
-                String name = widget.isAr ? getSurahNameArabic(surahNum) : getSurahName(surahNum);
+                String name = widget.isAr
+                    ? getSurahNameArabic(surahNum)
+                    : getSurahName(surahNum);
 
                 // Determine if the option should be selectable based on limits
                 bool isEnabled = true;
@@ -417,8 +490,10 @@ class _BatchDownloadBottomSheetState extends State<BatchDownloadBottomSheet> {
                   child: Text(
                     '$surahNum - $name',
                     style: TextStyle(
-                        fontSize: 16,
-                        color: isEnabled ? Colors.white : Colors.white38 // Dim disabled options
+                      fontSize: 16,
+                      color: isEnabled
+                          ? Colors.white
+                          : Colors.white38, // Dim disabled options
                     ),
                   ),
                 );

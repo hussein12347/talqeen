@@ -1,4 +1,4 @@
-import 'package:elda3ia_tour/features/quran/presentation/manger/quran/quran_cubit.dart';
+import 'package:talqeen/features/quran/presentation/manger/quran/quran_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

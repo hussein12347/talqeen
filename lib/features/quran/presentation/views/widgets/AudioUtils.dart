@@ -1,11 +1,10 @@
-import 'package:elda3ia_tour/features/quran/data/models/audio_model.dart';
+import 'package:talqeen/features/quran/data/models/audio_model.dart';
 
 /// A utility class for managing Quranic audio resources.
 ///
 /// It provides helper methods to generate unique audio file codes and
 /// construct remote streaming URLs based on reciter metadata and preferred bitrates.
 class AudioUtils {
-
   /// Generates a standardized 6-digit audio code for a specific verse.
   ///
   /// The format is [SSS][VVV], where:
@@ -27,15 +26,18 @@ class AudioUtils {
     final fileCode = getAudioFileCode(surah, verse);
 
     // Attempt to use 128kbps first for high quality
-    if (reciterModel.audioUrlBitRate128 != null && reciterModel.audioUrlBitRate128!.isNotEmpty) {
+    if (reciterModel.audioUrlBitRate128 != null &&
+        reciterModel.audioUrlBitRate128!.isNotEmpty) {
       return '${reciterModel.audioUrlBitRate128}$fileCode.mp3';
     }
     // Fallback to 64kbps
-    else if (reciterModel.audioUrlBitRate64 != null && reciterModel.audioUrlBitRate64!.isNotEmpty) {
+    else if (reciterModel.audioUrlBitRate64 != null &&
+        reciterModel.audioUrlBitRate64!.isNotEmpty) {
       return '${reciterModel.audioUrlBitRate64}$fileCode.mp3';
     }
     // Fallback to 32kbps for low bandwidth
-    else if (reciterModel.audioUrlBitRate32 != null && reciterModel.audioUrlBitRate32!.isNotEmpty) {
+    else if (reciterModel.audioUrlBitRate32 != null &&
+        reciterModel.audioUrlBitRate32!.isNotEmpty) {
       return '${reciterModel.audioUrlBitRate32}$fileCode.mp3';
     }
 
@@ -56,7 +58,7 @@ class AudioUtils {
       "musshaf_type_ar": "مرتل",
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32":
-      "https://verse.mp3quran.net/arabic/ibrahim_alakhdar/32/",
+          "https://verse.mp3quran.net/arabic/ibrahim_alakhdar/32/",
       "audio_url_bit_rate_64": "",
       "audio_url_bit_rate_128": "",
     },
@@ -70,9 +72,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/shaik_abu_baker_alshatri/64/",
+          "https://verse.mp3quran.net/arabic/shaik_abu_baker_alshatri/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/shaik_abu_baker_alshatri/128/",
+          "https://verse.mp3quran.net/arabic/shaik_abu_baker_alshatri/128/",
     },
     {
       "id": "2",
@@ -84,9 +86,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/ahmed_alajmy/64/",
+          "https://verse.mp3quran.net/arabic/ahmed_alajmy/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/ahmed_alajmy/128/",
+          "https://verse.mp3quran.net/arabic/ahmed_alajmy/128/",
     },
     {
       "id": "3",
@@ -98,9 +100,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/ahmed_neana/64/",
+          "https://verse.mp3quran.net/arabic/ahmed_neana/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/ahmed_neana/128/",
+          "https://verse.mp3quran.net/arabic/ahmed_neana/128/",
     },
     {
       "id": "4",
@@ -112,9 +114,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/akram_alalaqmy/64/",
+          "https://verse.mp3quran.net/arabic/akram_alalaqmy/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/akram_alalaqmy/128/",
+          "https://verse.mp3quran.net/arabic/akram_alalaqmy/128/",
     },
     {
       "id": "5",
@@ -126,9 +128,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/khalid_alqahtani/64/",
+          "https://verse.mp3quran.net/arabic/khalid_alqahtani/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/khalid_alqahtani/128/",
+          "https://verse.mp3quran.net/arabic/khalid_alqahtani/128/",
     },
     {
       "id": "6",
@@ -140,7 +142,7 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/khalefa_altunaiji/64/",
+          "https://verse.mp3quran.net/arabic/khalefa_altunaiji/64/",
       "audio_url_bit_rate_128": "",
     },
     {
@@ -153,9 +155,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/saud_alshuraim/64/",
+          "https://verse.mp3quran.net/arabic/saud_alshuraim/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/saud_alshuraim/128/",
+          "https://verse.mp3quran.net/arabic/saud_alshuraim/128/",
     },
     {
       "id": "8",
@@ -167,9 +169,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/sahl_yassin/64/",
+          "https://verse.mp3quran.net/arabic/sahl_yassin/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/sahl_yassin/128/",
+          "https://verse.mp3quran.net/arabic/sahl_yassin/128/",
     },
     {
       "id": "9",
@@ -181,9 +183,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/salah_albudair/64/",
+          "https://verse.mp3quran.net/arabic/salah_albudair/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/salah_albudair/128/",
+          "https://verse.mp3quran.net/arabic/salah_albudair/128/",
     },
     {
       "id": "10",
@@ -195,9 +197,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/salaah_bukhatir/64/",
+          "https://verse.mp3quran.net/arabic/salaah_bukhatir/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/salaah_bukhatir/128/",
+          "https://verse.mp3quran.net/arabic/salaah_bukhatir/128/",
     },
     {
       "id": "11",
@@ -209,9 +211,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://everyayah.com/data/Abdul_Basit_Murattal_64kbps/",
+          "https://everyayah.com/data/Abdul_Basit_Murattal_64kbps/",
       "audio_url_bit_rate_128":
-      "https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/",
+          "https://everyayah.com/data/Abdul_Basit_Murattal_192kbps/",
     },
     {
       "id": "12",
@@ -223,9 +225,9 @@ class AudioUtils {
       "musshaf_type_en": "Mujawwad",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/abdulbasit_abdulsamad_mujawwad/64/",
+          "https://verse.mp3quran.net/arabic/abdulbasit_abdulsamad_mujawwad/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/abdulbasit_abdulsamad_mujawwad/128/",
+          "https://verse.mp3quran.net/arabic/abdulbasit_abdulsamad_mujawwad/128/",
     },
     {
       "id": "13",
@@ -237,9 +239,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/abdurrahmaan_alsudais/64/",
+          "https://verse.mp3quran.net/arabic/abdurrahmaan_alsudais/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/abdurrahmaan_alsudais/128/",
+          "https://verse.mp3quran.net/arabic/abdurrahmaan_alsudais/128/",
     },
     {
       "id": "14",
@@ -251,9 +253,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/abdullah_almatroud/64/",
+          "https://verse.mp3quran.net/arabic/abdullah_almatroud/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/abdullah_almatroud/128/",
+          "https://verse.mp3quran.net/arabic/abdullah_almatroud/128/",
     },
     {
       "id": "15",
@@ -265,9 +267,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/abdullah_basfar/64/",
+          "https://verse.mp3quran.net/arabic/abdullah_basfar/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/abdullah_basfar/128/",
+          "https://verse.mp3quran.net/arabic/abdullah_basfar/128/",
     },
     {
       "id": "16",
@@ -279,9 +281,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/abdullaah_aljohani/64/",
+          "https://verse.mp3quran.net/arabic/abdullaah_aljohani/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/abdullaah_aljohani/128/",
+          "https://verse.mp3quran.net/arabic/abdullaah_aljohani/128/",
     },
     {
       "id": "17",
@@ -293,9 +295,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/abdulmohsin_alqasim/64/",
+          "https://verse.mp3quran.net/arabic/abdulmohsin_alqasim/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/abdulmohsin_alqasim/128/",
+          "https://verse.mp3quran.net/arabic/abdulmohsin_alqasim/128/",
     },
     {
       "id": "18",
@@ -307,9 +309,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/ali_alhuthaify/64/",
+          "https://verse.mp3quran.net/arabic/ali_alhuthaify/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/ali_alhuthaify/128/",
+          "https://verse.mp3quran.net/arabic/ali_alhuthaify/128/",
     },
     {
       "id": "19",
@@ -320,7 +322,8 @@ class AudioUtils {
       "musshaf_type_ar": "مرتل",
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
-      "audio_url_bit_rate_64": "https://verse.mp3quran.net/arabic/ali_jaber/64/",
+      "audio_url_bit_rate_64":
+          "https://verse.mp3quran.net/arabic/ali_jaber/64/",
       "audio_url_bit_rate_128": "",
     },
     {
@@ -332,9 +335,10 @@ class AudioUtils {
       "musshaf_type_ar": "مرتل",
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
-      "audio_url_bit_rate_64": "https://verse.mp3quran.net/arabic/ali_hajjaj/64/",
+      "audio_url_bit_rate_64":
+          "https://verse.mp3quran.net/arabic/ali_hajjaj/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/ali_hajjaj/128/",
+          "https://verse.mp3quran.net/arabic/ali_hajjaj/128/",
     },
     {
       "id": "21",
@@ -346,7 +350,7 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/fares_abbad/64/",
+          "https://verse.mp3quran.net/arabic/fares_abbad/64/",
       "audio_url_bit_rate_128": "",
     },
     {
@@ -359,9 +363,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/nasser_alqatami/64/",
+          "https://verse.mp3quran.net/arabic/nasser_alqatami/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/nasser_alqatami/128/",
+          "https://verse.mp3quran.net/arabic/nasser_alqatami/128/",
     },
     {
       "id": "23",
@@ -373,9 +377,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/hani_alrifai/64/",
+          "https://verse.mp3quran.net/arabic/hani_alrifai/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/hani_alrifai/128/",
+          "https://verse.mp3quran.net/arabic/hani_alrifai/128/",
     },
     {
       "id": "24",
@@ -387,9 +391,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/yasser_aldossary/64/",
+          "https://verse.mp3quran.net/arabic/yasser_aldossary/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/yasser_aldossary/128/",
+          "https://verse.mp3quran.net/arabic/yasser_aldossary/128/",
     },
     {
       "id": "25",
@@ -401,9 +405,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/maher_almuaiqly/64/",
+          "https://verse.mp3quran.net/arabic/maher_almuaiqly/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/maher_almuaiqly/128/",
+          "https://verse.mp3quran.net/arabic/maher_almuaiqly/128/",
     },
     {
       "id": "26",
@@ -415,9 +419,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/mohammad_altablaway/64/",
+          "https://verse.mp3quran.net/arabic/mohammad_altablaway/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/mohammad_altablaway/128/",
+          "https://verse.mp3quran.net/arabic/mohammad_altablaway/128/",
     },
     {
       "id": "27",
@@ -429,9 +433,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/mohammad_ayyoub/64/",
+          "https://verse.mp3quran.net/arabic/mohammad_ayyoub/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/mohammad_ayyoub/128/",
+          "https://verse.mp3quran.net/arabic/mohammad_ayyoub/128/",
     },
     {
       "id": "28",
@@ -443,9 +447,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/mohammad_jibreel/64/",
+          "https://verse.mp3quran.net/arabic/mohammad_jibreel/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/mohammad_jibreel/128/",
+          "https://verse.mp3quran.net/arabic/mohammad_jibreel/128/",
     },
     {
       "id": "29",
@@ -457,9 +461,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/mohammad_alminshawi/64/",
+          "https://verse.mp3quran.net/arabic/mohammad_alminshawi/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/mohammad_alminshawi/128/",
+          "https://verse.mp3quran.net/arabic/mohammad_alminshawi/128/",
     },
     {
       "id": "30",
@@ -471,9 +475,9 @@ class AudioUtils {
       "musshaf_type_en": "Mujawwad",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/mohammad_alminshawi_mujawwd/64/",
+          "https://verse.mp3quran.net/arabic/mohammad_alminshawi_mujawwd/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/mohammad_alminshawi_mujawwd/128/",
+          "https://verse.mp3quran.net/arabic/mohammad_alminshawi_mujawwd/128/",
     },
     {
       "id": "31",
@@ -485,7 +489,7 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/mohammad_abdulkarim/64/",
+          "https://verse.mp3quran.net/arabic/mohammad_abdulkarim/64/",
       "audio_url_bit_rate_128": "",
     },
     {
@@ -498,9 +502,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/mahmood_alhusary/64/",
+          "https://verse.mp3quran.net/arabic/mahmood_alhusary/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/mahmood_alhusary/128/",
+          "https://verse.mp3quran.net/arabic/mahmood_alhusary/128/",
     },
     {
       "id": "33",
@@ -512,9 +516,9 @@ class AudioUtils {
       "musshaf_type_en": "Mujawwad",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/mahmood_alhusary_mujawwd/64/",
+          "https://verse.mp3quran.net/arabic/mahmood_alhusary_mujawwd/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/mahmood_alhusary_mujawwd/128/",
+          "https://verse.mp3quran.net/arabic/mahmood_alhusary_mujawwd/128/",
     },
     {
       "id": "34",
@@ -525,7 +529,7 @@ class AudioUtils {
       "musshaf_type_ar": "مرتل",
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32":
-      "https://verse.mp3quran.net/arabic/mahmoud_ali_albanna/32/",
+          "https://verse.mp3quran.net/arabic/mahmoud_ali_albanna/32/",
       "audio_url_bit_rate_64": "",
       "audio_url_bit_rate_128": "",
     },
@@ -539,9 +543,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/mishary_alafasy/64/",
+          "https://verse.mp3quran.net/arabic/mishary_alafasy/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/mishary_alafasy/128/",
+          "https://verse.mp3quran.net/arabic/mishary_alafasy/128/",
     },
     {
       "id": "36",
@@ -553,9 +557,9 @@ class AudioUtils {
       "musshaf_type_en": "Murattal",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/yaser_salamah/64/",
+          "https://verse.mp3quran.net/arabic/yaser_salamah/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/yaser_salamah/128/",
+          "https://verse.mp3quran.net/arabic/yaser_salamah/128/",
     },
     {
       "id": "37",
@@ -567,13 +571,12 @@ class AudioUtils {
       "musshaf_type_en": "Muallim",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://verse.mp3quran.net/arabic/mahmood_alhusary_muallim/64/",
+          "https://verse.mp3quran.net/arabic/mahmood_alhusary_muallim/64/",
       "audio_url_bit_rate_128":
-      "https://verse.mp3quran.net/arabic/mahmood_alhusary_muallim/128/",
+          "https://verse.mp3quran.net/arabic/mahmood_alhusary_muallim/128/",
     },
 
     /////////////////////////////////////////////////////////////////
-
     {
       "id": "38",
       "name_ar": "أيمن سويد",
@@ -584,11 +587,9 @@ class AudioUtils {
       "musshaf_type_en": "Muallim",
       "audio_url_bit_rate_32": "",
       "audio_url_bit_rate_64":
-      "https://everyayah.com/data/Ayman_Sowaid_64kbps/",
-      "audio_url_bit_rate_128":
-      "",
+          "https://everyayah.com/data/Ayman_Sowaid_64kbps/",
+      "audio_url_bit_rate_128": "",
     },
-
 
     {
       "id": "39",
@@ -599,10 +600,8 @@ class AudioUtils {
       "musshaf_type_ar": "المصحف المجود",
       "musshaf_type_en": "Mujawwad",
       "audio_url_bit_rate_32": "https://everyayah.com/data/Ghamadi_40kbps/",
-      "audio_url_bit_rate_64":
-      "",
-      "audio_url_bit_rate_128":
-      "",
+      "audio_url_bit_rate_64": "",
+      "audio_url_bit_rate_128": "",
     },
     {
       "id": "40",
@@ -612,13 +611,11 @@ class AudioUtils {
       "rewaya_en": "Hafs from Asim",
       "musshaf_type_ar": "المصحف المجود",
       "musshaf_type_en": "Mujawwad",
-      "audio_url_bit_rate_32": "https://everyayah.com/data/Karim_Mansoori_40kbps/",
-      "audio_url_bit_rate_64":
-      "",
-      "audio_url_bit_rate_128":
-      "",
+      "audio_url_bit_rate_32":
+          "https://everyayah.com/data/Karim_Mansoori_40kbps/",
+      "audio_url_bit_rate_64": "",
+      "audio_url_bit_rate_128": "",
     },
-
 
     {
       "id": "41",
@@ -629,10 +626,9 @@ class AudioUtils {
       "musshaf_type_ar": "المصحف المعلم",
       "musshaf_type_en": "Muallim",
       "audio_url_bit_rate_32": "",
-      "audio_url_bit_rate_64":
-      "",
+      "audio_url_bit_rate_64": "",
       "audio_url_bit_rate_128":
-      "https://everyayah.com/data/Minshawy_Teacher_128kbps/",
+          "https://everyayah.com/data/Minshawy_Teacher_128kbps/",
     },
 
     {
@@ -644,10 +640,9 @@ class AudioUtils {
       "musshaf_type_ar": "المصحف المترجم",
       "musshaf_type_en": "English",
       "audio_url_bit_rate_32": "",
-      "audio_url_bit_rate_64":
-      "",
+      "audio_url_bit_rate_64": "",
       "audio_url_bit_rate_128":
-      "https://everyayah.com/data/MultiLanguage/Basfar_Walk_192kbps/",
+          "https://everyayah.com/data/MultiLanguage/Basfar_Walk_192kbps/",
     },
     {
       "id": "43",
@@ -657,11 +652,10 @@ class AudioUtils {
       "rewaya_en": "Hafs from Asim",
       "musshaf_type_ar": "مرتل",
       "musshaf_type_en": "Murattal",
-      "audio_url_bit_rate_32": "https://everyayah.com/data/Mustafa_Ismail_48kbps/",
-      "audio_url_bit_rate_64":
-      "",
-      "audio_url_bit_rate_128":
-      "",
+      "audio_url_bit_rate_32":
+          "https://everyayah.com/data/Mustafa_Ismail_48kbps/",
+      "audio_url_bit_rate_64": "",
+      "audio_url_bit_rate_128": "",
     },
     {
       "id": "44",
@@ -671,12 +665,10 @@ class AudioUtils {
       "rewaya_en": "Hafs from Asim",
       "musshaf_type_ar": "مرتل",
       "musshaf_type_en": "Murattal",
-      "audio_url_bit_rate_32": "https://everyayah.com/data/Nabil_Rifa3i_48kbps/",
-      "audio_url_bit_rate_64":
-      "",
-      "audio_url_bit_rate_128":
-      "",
+      "audio_url_bit_rate_32":
+          "https://everyayah.com/data/Nabil_Rifa3i_48kbps/",
+      "audio_url_bit_rate_64": "",
+      "audio_url_bit_rate_128": "",
     },
   ];
-
 }

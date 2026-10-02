@@ -378,7 +378,7 @@ class _CustomRangeSelectionSheetState extends State<CustomRangeSelectionSheet> {
               border: OutlineInputBorder(),
               contentPadding: EdgeInsets.symmetric(horizontal: 10),
             ),
-            value: value,
+            initialValue: value,
             items: options.map((e) => DropdownMenuItem(value: e, child: Text("$e"))).toList(),
             dropdownColor: theme.cardColor,
             onChanged: onChanged,

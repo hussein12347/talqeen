@@ -1,10 +1,9 @@
 import 'dart:async';
-import 'package:elda3ia_tour/features/quran/presentation/views/widgets/search/audio_search_dialog.dart';
+import 'package:talqeen/features/quran/presentation/views/widgets/search/audio_search_dialog.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart';
-
 
 import '../../../../const/constant.dart';
 import '../../../../core/utls/styles/app_styles.dart';
@@ -101,8 +100,8 @@ class _QuranSearchViewState extends State<QuranSearchView> {
     // 2. English Translation & Tafsir Search
     // Optimization: Only search English data if the query isn't strictly Arabic.
     if (!LanguageHelper.isArabicText(query)) {
-      List<Map<String, dynamic>> englishResults =
-      await _quranRepo.searchInTranslationAndTafsir(query);
+      List<Map<String, dynamic>> englishResults = await _quranRepo
+          .searchInTranslationAndTafsir(query);
       unifiedResults.addAll(englishResults);
     }
 
@@ -154,30 +153,42 @@ class _QuranSearchViewState extends State<QuranSearchView> {
                 style: AppStyles.regular16(context),
                 decoration: InputDecoration(
                   hintText: s.searchHintText,
-                  hintStyle: AppStyles.regular14(context).copyWith(color: Colors.grey),
+                  hintStyle: AppStyles.regular14(
+                    context,
+                  ).copyWith(color: Colors.grey),
                   prefixIcon: Icon(CupertinoIcons.search, color: primaryColor),
-                  suffix: GestureDetector(child:Icon(CupertinoIcons.mic, color: primaryColor),onTap:() => showDialog(context: context, builder: (context) => AudioSearchDialog(),),),
+                  suffix: GestureDetector(
+                    child: Icon(CupertinoIcons.mic, color: primaryColor),
+                    onTap: () => showDialog(
+                      context: context,
+                      builder: (context) => AudioSearchDialog(),
+                    ),
+                  ),
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(
-                    icon: const Icon(CupertinoIcons.clear_circled_solid, color: Colors.grey),
-                    onPressed: () {
-                      _searchController.clear();
-                      _onSearchChanged('');
-                      _focusNode.requestFocus();
-                    },
-                  )
+                          icon: const Icon(
+                            CupertinoIcons.clear_circled_solid,
+                            color: Colors.grey,
+                          ),
+                          onPressed: () {
+                            _searchController.clear();
+                            _onSearchChanged('');
+                            _focusNode.requestFocus();
+                          },
+                        )
                       : null,
                   border: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 16,
+                  ),
                 ),
               ),
             ),
           ),
 
           // --- Result Display Area ---
-          Expanded(
-            child: _buildBodyContent(primaryColor, s),
-          ),
+          Expanded(child: _buildBodyContent(primaryColor, s)),
         ],
       ),
     );
@@ -232,10 +243,15 @@ class _QuranSearchViewState extends State<QuranSearchView> {
             children: [
               // Card Header: Surah Info & Type Badge
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
                 decoration: BoxDecoration(
                   color: primaryColor.withValues(alpha: 0.05),
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(15),
+                  ),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -243,7 +259,11 @@ class _QuranSearchViewState extends State<QuranSearchView> {
                     Expanded(
                       child: Row(
                         children: [
-                          Icon(CupertinoIcons.book, size: 16, color: primaryColor),
+                          Icon(
+                            CupertinoIcons.book,
+                            size: 16,
+                            color: primaryColor,
+                          ),
                           const SizedBox(width: 8),
                           Flexible(
                             child: Text(
@@ -259,20 +279,30 @@ class _QuranSearchViewState extends State<QuranSearchView> {
                           const SizedBox(width: 8),
                           Text(
                             '(${s.verse} $verseNum)',
-                            style: const TextStyle(color: Colors.grey, fontSize: 12),
+                            style: const TextStyle(
+                              color: Colors.grey,
+                              fontSize: 12,
+                            ),
                           ),
                         ],
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2,
+                      ),
                       decoration: BoxDecoration(
                         color: primaryColor.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
                         badgeText,
-                        style: TextStyle(color: primaryColor, fontSize: 10, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          color: primaryColor,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],
@@ -312,7 +342,11 @@ class _QuranSearchViewState extends State<QuranSearchView> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(CupertinoIcons.book, size: 80, color: primaryColor.withValues(alpha: 0.2)),
+            Icon(
+              CupertinoIcons.book,
+              size: 80,
+              color: primaryColor.withValues(alpha: 0.2),
+            ),
             const SizedBox(height: 16),
             Text(
               s.searchEmptyText,
@@ -329,7 +363,11 @@ class _QuranSearchViewState extends State<QuranSearchView> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(CupertinoIcons.search, size: 80, color: Colors.red.withValues(alpha: 0.3)),
+            Icon(
+              CupertinoIcons.search,
+              size: 80,
+              color: Colors.red.withValues(alpha: 0.3),
+            ),
             const SizedBox(height: 16),
             Text(
               '${s.noResultsFor} "$_currentQuery"',
@@ -349,7 +387,10 @@ class _QuranSearchViewState extends State<QuranSearchView> {
           child: Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: primaryColor.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),

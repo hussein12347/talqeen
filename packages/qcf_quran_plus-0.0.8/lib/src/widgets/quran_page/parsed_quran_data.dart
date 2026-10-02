@@ -1,5 +1,4 @@
 import '../../../qcf_quran_plus.dart';
-import 'package:flutter/foundation.dart';
 
 /// Matches Quranic symbols used in the normalized text representation.
 final _symbolRegex = RegExp(r'[\u06D6-\u06DC\u06DE\u06E9]');
@@ -8,7 +7,7 @@ final _symbolRegex = RegExp(r'[\u06D6-\u06DC\u06DE\u06E9]');
 final _wordSplitRegex = RegExp(r'\s+');
 
 /// Matches standalone digit sequences that should be ignored when building logical words.
-final _digitsRegex = RegExp(r'^[\d٠-٩]+$');
+final _digitsRegex = RegExp(r'^[\d٠-٩۩۞ۤ\u06D6-\u06DC\u06DE\u06E4\u06E9]+$');
 
 /// Represents a single token extracted from an ayah.
 class ParsedWordData {

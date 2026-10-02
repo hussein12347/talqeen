@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:elda3ia_tour/features/quran/data/models/audio_model.dart';
+import 'package:talqeen/features/quran/data/models/audio_model.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -185,7 +185,10 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
   }
 
   Widget _buildReciterInfo(
-      BuildContext context, QuranPlayerState quranState, AudioModel reciter) {
+    BuildContext context,
+    QuranPlayerState quranState,
+    AudioModel reciter,
+  ) {
     final theme = Theme.of(context);
     final quranPlayerCubit = context.read<QuranPlayerCubit>();
     final s = S.of(context);
@@ -219,10 +222,9 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
                 const SizedBox(height: 2),
                 Text(
                   '${s.surah} ${quranState.currentSurahId ?? '-'} | ${s.verse} ${quranState.currentVerse ?? '-'}',
-                  style: AppStyles.regular14(context).copyWith(
-                    fontSize: 12,
-                    color: theme.hintColor,
-                  ),
+                  style: AppStyles.regular14(
+                    context,
+                  ).copyWith(fontSize: 12, color: theme.hintColor),
                   overflow: TextOverflow.ellipsis,
                 ),
               ],
@@ -274,14 +276,17 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
                 ),
               ),
               const SizedBox(width: 4),
-              Icon(CupertinoIcons.xmark_circle_fill, size: 14, color: errorColor),
+              Icon(
+                CupertinoIcons.xmark_circle_fill,
+                size: 14,
+                color: errorColor,
+              ),
             ],
           ),
         ),
       ),
     );
   }
-
 
   Widget _buildStopButton(BuildContext context) {
     final quranPlayerCubit = context.read<QuranPlayerCubit>();
@@ -291,10 +296,7 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
       onPressed: () {
         quranPlayerCubit.stop();
       },
-      icon: Icon(
-        CupertinoIcons.stop_circle_fill,
-        color: Colors.grey[400],
-      ),
+      icon: Icon(CupertinoIcons.stop_circle_fill, color: Colors.grey[400]),
     );
   }
 
@@ -305,8 +307,9 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
   ) {
     final theme = Theme.of(context);
     final ItemScrollController scrollController = ItemScrollController();
-    final selectedIndex =
-        widget.audios.indexWhere((r) => r.id == currentReciter.id);
+    final selectedIndex = widget.audios.indexWhere(
+      (r) => r.id == currentReciter.id,
+    );
 
     showDialog(
       context: context,
@@ -322,9 +325,14 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
         });
 
         return Dialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
           backgroundColor: theme.cardColor,
-          insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 20,
+            vertical: 40,
+          ),
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Column(
@@ -332,8 +340,9 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
               children: [
                 Text(
                   LanguageHelper.isArabic() ? "اختر القارئ" : "Select Reciter",
-                  style: AppStyles.bold20(context).copyWith(
-                      color: theme.colorScheme.primary),
+                  style: AppStyles.bold20(
+                    context,
+                  ).copyWith(color: theme.colorScheme.primary),
                 ),
                 const SizedBox(height: 16),
                 Expanded(
@@ -350,19 +359,23 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
                           onTap: () async {
                             quranPlayerCubit.changeReciter(reciter);
                             await LocalStorageHelper.saveLastReciter(
-                                reciter.id.toString());
+                              reciter.id.toString(),
+                            );
                             if (context.mounted) Navigator.pop(context);
                           },
                           child: Container(
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? theme.colorScheme.primary
-                                      .withValues(alpha: 0.1)
+                                  ? theme.colorScheme.primary.withValues(
+                                      alpha: 0.1,
+                                    )
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             padding: const EdgeInsets.symmetric(
-                                vertical: 10, horizontal: 8),
+                              vertical: 10,
+                              horizontal: 8,
+                            ),
                             child: Row(
                               children: [
                                 CircleAvatar(
@@ -370,14 +383,16 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
                                   backgroundColor: theme.colorScheme.primary
                                       .withValues(alpha: 0.2),
                                   backgroundImage: AssetImage(
-                                      "assets/images/png/${reciter.id}.jpg"),
+                                    "assets/images/png/${reciter.id}.jpg",
+                                  ),
                                   onBackgroundImageError: (_, _) =>
                                       const Icon(Icons.person),
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         LanguageHelper.isArabic()
@@ -385,25 +400,31 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
                                             : reciter.nameEn!,
                                         style: AppStyles.medium18(context)
                                             .copyWith(
-                                          color: isSelected
-                                              ? theme.colorScheme.primary
-                                              : theme.textTheme.bodyLarge?.color,
-                                        ),
+                                              color: isSelected
+                                                  ? theme.colorScheme.primary
+                                                  : theme
+                                                        .textTheme
+                                                        .bodyLarge
+                                                        ?.color,
+                                            ),
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
                                         LanguageHelper.isArabic()
                                             ? "${reciter.musshafTypeAr} - ${reciter.rewayaAr}"
                                             : '${reciter.musshafTypeEn} - ${reciter.rewayaEn}',
-                                        style: AppStyles.regular14(context)
-                                            .copyWith(color: theme.hintColor),
+                                        style: AppStyles.regular14(
+                                          context,
+                                        ).copyWith(color: theme.hintColor),
                                       ),
                                     ],
                                   ),
                                 ),
                                 if (isSelected)
-                                  Icon(Icons.check_circle,
-                                      color: theme.colorScheme.primary),
+                                  Icon(
+                                    Icons.check_circle,
+                                    color: theme.colorScheme.primary,
+                                  ),
                               ],
                             ),
                           ),

@@ -4,10 +4,6 @@ import 'package:qcf_quran_plus/src/widgets/quran_page/parsed_quran_data.dart';
 import 'package:qcf_quran_plus/src/widgets/quran_page/quran_repository.dart';
 import 'package:qcf_quran_plus/src/widgets/surah_header_widget.dart';
 import '../../qcf_quran_plus.dart';
-import '../models/highlight_verse.dart';
-import '../models/highlight_word.dart';
-import '../models/quran_page.dart';
-import '../utils/font_loader_service.dart';
 import 'bsmallah_widget.dart';
 import 'quran_line.dart';
 
@@ -176,8 +172,9 @@ class _QuranPageViewState extends State<QuranPageView> {
   void _syncExternalToInternal() {
     if (_isSyncing ||
         !widget.pageController.hasClients ||
-        !_twoPageController.hasClients)
+        !_twoPageController.hasClients) {
       return;
+    }
     _isSyncing = true;
     final int targetPair = widget.pageController.page!.round() ~/ 2;
     if (_twoPageController.page?.round() != targetPair) {
@@ -190,8 +187,9 @@ class _QuranPageViewState extends State<QuranPageView> {
   void _syncInternalToExternal() {
     if (_isSyncing ||
         !widget.pageController.hasClients ||
-        !_twoPageController.hasClients)
+        !_twoPageController.hasClients) {
       return;
+    }
     _isSyncing = true;
     final int targetSingle = (_twoPageController.page!.round() * 2);
     if (widget.pageController.page?.round() != targetSingle) {

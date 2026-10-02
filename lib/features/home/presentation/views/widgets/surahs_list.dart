@@ -1,4 +1,4 @@
-import 'package:elda3ia_tour/features/home/presentation/views/widgets/surah_title.dart';
+import 'package:talqeen/features/home/presentation/views/widgets/surah_title.dart';
 import 'package:flutter/material.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart';
 
@@ -13,11 +13,7 @@ class SurahModel {
   final String nameAr;
   final String nameEn;
 
-  SurahModel({
-    required this.id,
-    required this.nameAr,
-    required this.nameEn
-  });
+  SurahModel({required this.id, required this.nameAr, required this.nameEn});
 }
 
 /// A searchable list of all 114 Surahs of the Quran.
@@ -46,11 +42,13 @@ class _SurahsListState extends State<SurahsList> {
     super.initState();
     // Populate the list of all 114 Surahs once to optimize search performance
     for (int i = 1; i <= 114; i++) {
-      _allSurahs.add(SurahModel(
-        id: i,
-        nameAr: getSurahNameArabic(i),
-        nameEn: getSurahName(i),
-      ));
+      _allSurahs.add(
+        SurahModel(
+          id: i,
+          nameAr: getSurahNameArabic(i),
+          nameEn: getSurahName(i),
+        ),
+      );
     }
     _filteredSurahs = List.from(_allSurahs);
     _searchController.addListener(_onSearchChanged);
@@ -86,7 +84,11 @@ class _SurahsListState extends State<SurahsList> {
   /// Ensures users using Arabic keyboards can search by number seamlessly.
   String _toArabicNumbers(int number) {
     const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-    return number.toString().split('').map((d) => arabicDigits[int.parse(d)]).join('');
+    return number
+        .toString()
+        .split('')
+        .map((d) => arabicDigits[int.parse(d)])
+        .join('');
   }
 
   @override
@@ -102,7 +104,10 @@ class _SurahsListState extends State<SurahsList> {
             controller: _searchController,
             decoration: InputDecoration(
               hintText: S.of(context).search,
-              prefixIcon: Icon(Icons.search, color: Theme.of(context).colorScheme.primary),
+              prefixIcon: Icon(
+                Icons.search,
+                color: Theme.of(context).colorScheme.primary,
+              ),
               filled: true,
               fillColor: Theme.of(context).cardColor,
               border: OutlineInputBorder(
@@ -112,7 +117,9 @@ class _SurahsListState extends State<SurahsList> {
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(15),
                 borderSide: BorderSide(
-                    color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.1)
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.primary.withValues(alpha: 0.1),
                 ),
               ),
             ),
@@ -126,19 +133,19 @@ class _SurahsListState extends State<SurahsList> {
           child: _filteredSurahs.isEmpty
               ? Center(child: Text(S.of(context).no_results_found))
               : ListView.builder(
-            padding: const EdgeInsets.only(bottom: 20),
-            // Adds an extra item to act as a spacer for the BottomNavigationBar clearance
-            itemCount: _filteredSurahs.length + 1,
-            itemBuilder: (context, index) {
-              if (index >= _filteredSurahs.length) {
-                return const SizedBox(height: kBottomNavigationBarHeight);
-              }
-              return SurahListTile(
-                surah: _filteredSurahs[index].id,
-                animationIndex: index,
-              );
-            },
-          ),
+                  padding: const EdgeInsets.only(bottom: 20),
+                  // Adds an extra item to act as a spacer for the BottomNavigationBar clearance
+                  itemCount: _filteredSurahs.length + 1,
+                  itemBuilder: (context, index) {
+                    if (index >= _filteredSurahs.length) {
+                      return const SizedBox(height: kBottomNavigationBarHeight);
+                    }
+                    return SurahListTile(
+                      surah: _filteredSurahs[index].id,
+                      animationIndex: index,
+                    );
+                  },
+                ),
         ),
       ],
     );

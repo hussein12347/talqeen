@@ -21,6 +21,7 @@ const String kSplashRoute = '/splash';
 /// Route path for the downloads management screen.
 const String kDownloadsRoute = '/downloads';
 const String kTadabourRoute = '/tadabour';
+const String kImportLessonRoute = '/importLessonPage';
 
 // ==========================================
 // Database Schema Constants (Bookmarks Table)
@@ -40,6 +41,8 @@ const String kNoteColumn = 'note';
 
 /// Database column name for the highlight color of the bookmark.
 const String kColorColumn = 'color';
+const String kRecordeColumn = 'recorde';
+
 
 /// Database column name for the creation timestamp of the bookmark.
 const String kCreatedAtColumn = 'created_at';

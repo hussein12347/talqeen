@@ -1,5 +1,4 @@
 // lib/features/bookmarks/presentation/views/bookmarks_view.dart
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -93,10 +92,11 @@ class _BookmarksViewState extends State<BookmarksView> {
                         padding: const EdgeInsets.all(16),
                         itemCount: bookmarks.length + 1,
                         itemBuilder: (context, index) {
-                          if (index >= bookmarks.length)
+                          if (index >= bookmarks.length) {
                             return const SizedBox(
                               height: kBottomNavigationBarHeight + 27,
                             );
+                          }
                           final bookmark = bookmarks[index];
                           final int pageNum = getPageNumber(
                             bookmark.surahNumber,
@@ -183,10 +183,12 @@ class _BookmarksViewState extends State<BookmarksView> {
                                           ),
                                           tooltip: s.delete_bookmark,
                                           onPressed: () {
-                                            if (bookmark.id != null)
+                                            if (bookmark.id != null) {
+                                              
                                               context
                                                   .read<QuranCubit>()
                                                   .deleteBookmark(bookmark.id!);
+                                            }
                                           },
                                         ),
                                       ],
@@ -282,10 +284,11 @@ class _BookmarksViewState extends State<BookmarksView> {
                         padding: const EdgeInsets.all(16),
                         itemCount: errorBookmarks.length + 1,
                         itemBuilder: (context, index) {
-                          if (index >= errorBookmarks.length)
+                          if (index >= errorBookmarks.length) {
                             return const SizedBox(
                               height: kBottomNavigationBarHeight + 27,
                             );
+                          }
                           final errorData = errorBookmarks[index];
                           final int pageNum = getPageNumber(
                             errorData.surahNumber,
@@ -365,12 +368,13 @@ class _BookmarksViewState extends State<BookmarksView> {
                                           ),
                                           tooltip: s.delete_error,
                                           onPressed: () {
-                                            if (errorData.id != null)
+                                            if (errorData.id != null) {
                                               context
                                                   .read<QuranCubit>()
                                                   .deleteErrorBookmark(
                                                     errorData.id!,
                                                   );
+                                            }
                                           },
                                         ),
                                       ],

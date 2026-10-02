@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:background_downloader/background_downloader.dart';
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
-import 'package:elda3ia_tour/features/quran/data/models/audio_model.dart';
+import 'package:talqeen/features/quran/data/models/audio_model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:meta/meta.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart';

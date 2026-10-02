@@ -1,17 +1,18 @@
+import 'package:talqeen/features/quran/presentation/manger/quran/quran_cubit.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../generated/l10n.dart';
 
 class AyahContextMenu {
   static Future<String?> show(
-      BuildContext context, {
-        required Offset globalPosition,
-        required bool isBookmarked,
-        required bool hasNote,
-      }) async {
+    BuildContext context, {
+    required Offset globalPosition,
+    required bool isBookmarked,
+    required bool hasNote,
+  }) async {
     final s = S.of(context);
-    final overlay =
-    Overlay.of(context).context.findRenderObject() as RenderBox;
+    final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
 
     return showMenu<String>(
       context: context,
@@ -57,10 +58,34 @@ class AyahContextMenu {
             title: Text(s.tadabour),
           ),
         ),
-       
-       
-       
 
+        const PopupMenuDivider(),
+        PopupMenuItem(
+          value: 'memorization_session',
+          child: BlocBuilder<QuranCubit, QuranState>(
+            builder: (context, state) {
+              final isSession = context
+                  .read<QuranCubit>()
+                  .isMemorizationSession;
+
+              return ListTile(
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  isSession
+                      ? Icons.stop_circle_outlined
+                      : Icons.record_voice_over_outlined,
+                  color: isSession ? Colors.red : null,
+                ),
+                title: Text(
+                  isSession
+                      ? s.endMemorizationSession
+                      : s.startMemorizationSession,
+                ),
+              );
+            },
+          ),
+        ),
         const PopupMenuDivider(),
         if (isBookmarked)
           PopupMenuItem(
@@ -68,7 +93,10 @@ class AyahContextMenu {
             child: ListTile(
               dense: true,
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.bookmark_remove, color: Colors.redAccent),
+              leading: const Icon(
+                Icons.bookmark_remove,
+                color: Colors.redAccent,
+              ),
               title: Text(s.remove_bookmark),
             ),
           )

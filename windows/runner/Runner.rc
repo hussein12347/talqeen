@@ -89,13 +89,15 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.basira" "\0"
-            VALUE "FileDescription", "elda3ia_tour" "\0"
+            VALUE "CompanyName", "com.talqeen" "\0"
+            VALUE "FileDescription", "تلقين – Offline AI Quran" "\0" // الوصف
+            VALUE "InternalName", "talqeen" "\0" // الاسم الداخلي
+            VALUE "OriginalFilename", "talqeen.exe" "\0" // اسم الملف التنفيذي
+            VALUE "ProductName", "تلقين – Offline AI Quran" "\0" // اسم المنتج
+
+            
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "elda3ia_tour" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.basira. All rights reserved." "\0"
-            VALUE "OriginalFilename", "elda3ia_tour.exe" "\0"
-            VALUE "ProductName", "elda3ia_tour" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 com.talqeen. All rights reserved." "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

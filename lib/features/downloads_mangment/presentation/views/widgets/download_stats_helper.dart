@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart';
 
-import 'package:elda3ia_tour/features/quran/data/models/audio_model.dart';
+import 'package:talqeen/features/quran/data/models/audio_model.dart';
 
 /// A utility class for calculating and tracking audio download progress.
 ///
@@ -21,7 +21,8 @@ class DownloadStatsHelper {
     final dir = await getApplicationDocumentsDirectory();
 
     // Fetching all file names in the directory at once to increase performance
-    final files = dir.listSync()
+    final files = dir
+        .listSync()
         .whereType<File>()
         .map((e) => e.path.split(Platform.pathSeparator).last)
         .toSet();
@@ -59,7 +60,11 @@ class DownloadStatsHelper {
   /// [allFiles] A pre-fetched set of downloaded filenames.
   ///
   /// Returns a double between 0.0 and 1.0 representing the Surah's download completion.
-  static double getSurahProgress(AudioModel reciter, int surahNumber, Set<String> allFiles) {
+  static double getSurahProgress(
+    AudioModel reciter,
+    int surahNumber,
+    Set<String> allFiles,
+  ) {
     int downloadedCount = 0;
     int ayahsCount = getVerseCount(surahNumber);
 
