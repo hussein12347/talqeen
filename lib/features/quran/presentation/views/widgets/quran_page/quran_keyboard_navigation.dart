@@ -34,11 +34,7 @@ class QuranKeyboardNavigation extends StatelessWidget {
               event.logicalKey == LogicalKeyboardKey.space) {
             final nextPage = currentPage + 2;
             if (nextPage < 604) {
-              pageController.animateToPage(
-                nextPage,
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeInOut,
-              );
+              pageController.jumpToPage(nextPage);
             }
             return KeyEventResult.handled;
           }
@@ -46,11 +42,7 @@ class QuranKeyboardNavigation extends StatelessWidget {
           if (event.logicalKey == LogicalKeyboardKey.arrowRight) {
             final previousPage = currentPage - 2;
             if (previousPage >= 0) {
-              pageController.animateToPage(
-                previousPage,
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeInOut,
-              );
+              pageController.jumpToPage(previousPage);
             }
             return KeyEventResult.handled;
           }

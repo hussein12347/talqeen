@@ -231,5 +231,8 @@
   "choose_lesson_file": "اختيار ملف الدرس",
   "lesson_imported_successfully": "تم استيراد الدرس بنجاح",
   "lesson_import_failed": "فشل استيراد الدرس، تأكد من صحة الملف.",
+   "smooth_mode": "الوضع السلس",
+
+  "enable_smooth_mode": "تحميل الصفح بشكل تدريجي.",
   "error_recording": "تسجيل الخطأ", "play_recording": "تشغيل التسجيل", "recording_playback_failed": "تعذر تشغيل التسجيل"
 }

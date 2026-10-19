@@ -98,6 +98,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("Downloads Manager"),
         "duration": MessageLookupByLibrary.simpleMessage("Duration"),
         "easy": MessageLookupByLibrary.simpleMessage("Easy"),
+        "enable_smooth_mode":
+            MessageLookupByLibrary.simpleMessage("Loads the page lazily."),
         "enable_tajweed":
             MessageLookupByLibrary.simpleMessage("Enable Tajweed"),
         "endMemorizationSession":
@@ -315,6 +317,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "skipped_word_desc": MessageLookupByLibrary.simpleMessage(
             "You skipped this word during recitation. Listen and try pronouncing it again to correct it."),
         "sleep_timer": MessageLookupByLibrary.simpleMessage("Sleep Timer"),
+        "smooth_mode": MessageLookupByLibrary.simpleMessage("Smooth mode"),
         "sound_too_long":
             MessageLookupByLibrary.simpleMessage("Sound too long ↓"),
         "start": MessageLookupByLibrary.simpleMessage("Start"),

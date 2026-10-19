@@ -1,18 +1,19 @@
 import 'dart:async';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
-import 'package:talqeen/features/quran/data/models/audio_model.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:flutter/services.dart';
-import 'package:just_audio/just_audio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart';
+import 'package:talqeen/const/resource.dart';
+import 'package:talqeen/features/quran/data/models/audio_model.dart';
 
 import '../../../../../core/utls/audio_state/audio_cubit.dart';
 import '../../../../../core/utls/functions/is_arabic.dart';
 import '../../views/widgets/AudioUtils.dart';
-
 import 'audio_quran_state.dart';
 
 class QuranPlayerCubit extends Cubit<QuranPlayerState> {
@@ -44,17 +45,17 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
   int _rangeRepeatCount = 1;
   Duration _verseGap = Duration.zero;
 
-  int _verseRepeatRemaining = 0;
   int _rangeRepeatRemaining = 0;
-
-  bool _isWaitingGap = false;
   bool _isStopping = false;
 
-  final bool _isDesktop = !kIsWeb && (Platform.isWindows || Platform.isLinux);
+  String? _silencePath;
+
+  final bool _isDesktop =
+      !kIsWeb && (Platform.isWindows || Platform.isLinux);
 
   QuranPlayerCubit(this.audioCubit)
-    : _previousProcessingState = audioCubit.state.processingState,
-      super(QuranPlayerState.initial()) {
+      : _previousProcessingState = audioCubit.state.processingState,
+        super(QuranPlayerState.initial()) {
     _listenToAudioCubit();
   }
 
@@ -62,9 +63,7 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
     _sleepTimer?.cancel();
     if (minutes > 0) {
       _sleepEndTime = DateTime.now().add(Duration(minutes: minutes));
-      _sleepTimer = Timer(Duration(minutes: minutes), () {
-        stop();
-      });
+      _sleepTimer = Timer(Duration(minutes: minutes), () => stop());
     } else {
       _sleepEndTime = null;
     }
@@ -75,30 +74,24 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
     _sleepEndTime = null;
   }
 
-  void setVerseRepeat(int count) {
-    _verseRepeatCount = count < 1 ? 1 : count;
-  }
-
-  void setRangeRepeat(int count) {
-    _rangeRepeatCount = count < 1 ? 1 : count;
-  }
-
-  void setVerseGap(Duration gap) {
-    _verseGap = gap;
-  }
+  void setVerseRepeat(int count) => _verseRepeatCount = count < 1 ? 1 : count;
+  void setRangeRepeat(int count) => _rangeRepeatCount = count < 1 ? 1 : count;
+  void setVerseGap(Duration gap) => _verseGap = gap;
 
   void _listenToAudioCubit() {
     _audioStateSubscription = audioCubit.stream.listen((audioState) {
-      final newProcessingState = audioState.processingState;
+      final idx = audioState.currentIndex ?? -1;
+      if (idx >= 0 && idx < _entrySurahs.length && idx != _sourceIndex) {
+        _sourceIndex = idx;
+        _emitCurrentPosition(_entrySurahs[idx], _entryVerses[idx]);
+      }
 
+      final newProcessingState = audioState.processingState;
       if (newProcessingState != ProcessingState.completed) {
         _previousProcessingState = newProcessingState;
         return;
       }
-
-      if (_previousProcessingState == ProcessingState.completed) {
-        return;
-      }
+      if (_previousProcessingState == ProcessingState.completed) return;
 
       _onPlaybackComplete();
       _previousProcessingState = ProcessingState.completed;
@@ -106,24 +99,10 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
   }
 
   Future<void> _onPlaybackComplete() async {
-    if (_isStopping || _isWaitingGap) return;
-
-    final loopMode = audioCubit.player.loopMode;
-
-    if (loopMode == LoopMode.one || _verseRepeatRemaining > 0) {
-      if (loopMode != LoopMode.one) _verseRepeatRemaining--;
-      await _playSourceAtIndex(_sourceIndex, gap: _verseGap);
-      return;
-    }
-
-    if (_sourceIndex < _sources.length - 1) {
-      _verseRepeatRemaining = _verseRepeatCount - 1;
-      await _playSourceAtIndex(_sourceIndex + 1, gap: _verseGap);
-      return;
-    }
+    if (_isStopping) return;
 
     bool hasNextSurah = false;
-    int nextSurah = (state.currentSurahId ?? 0) + 1;
+    final nextSurah = (state.currentSurahId ?? 0) + 1;
     int endVerse = 0;
 
     if (_isSequence && _isFullQuran && nextSurah <= 114) {
@@ -141,9 +120,8 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
       return;
     }
 
-    if (loopMode == LoopMode.all || _rangeRepeatRemaining > 0) {
-      if (loopMode != LoopMode.all) _rangeRepeatRemaining--;
-      _verseRepeatRemaining = _verseRepeatCount - 1;
+    if (_rangeRepeatRemaining > 0) {
+      _rangeRepeatRemaining--;
 
       if (_isRange && _rangeStartSurah != null && _rangeStartVerse != null) {
         final startEndVerse = (_rangeStartSurah == _targetEndSurah)
@@ -154,7 +132,10 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
           _rangeStartVerse!,
           startEndVerse,
         );
-      } else if (_isSequence &&
+        return;
+      }
+
+      if (_isSequence &&
           _rangeStartSurah != null &&
           _rangeStartVerse != null) {
         await _startSurahSegment(
@@ -162,43 +143,22 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
           _rangeStartVerse!,
           getVerseCount(_rangeStartSurah!),
         );
-      } else {
-        await _playSourceAtIndex(0, gap: _verseGap);
+        return;
       }
-      return;
     }
 
     await stop();
   }
 
-  Future<void> _playSourceAtIndex(
-    int index, {
-    Duration gap = Duration.zero,
-  }) async {
-    _sourceIndex = index;
-
-    if (gap > Duration.zero) {
-      _isWaitingGap = true;
-      await Future.delayed(gap);
-      _isWaitingGap = false;
-
-      if (_isStopping || _sources.isEmpty) return;
-    }
-
+  void _emitCurrentPosition(int surah, int verse) {
+    if (state.currentSurahId == surah && state.currentVerse == verse) return;
     emit(
       state.copyWith(
-        currentSurahId: _entrySurahs[index],
-        currentVerse: _entryVerses[index],
+        currentSurahId: surah,
+        currentVerse: verse,
+        isPlayerVisible: true,
       ),
     );
-
-    try {
-      await audioCubit.playAudio(_sources[index]);
-      _preloadNext(index + 1);
-    } catch (e) {
-      debugPrint('QuranPlayerCubit Exception: $e');
-      await stop();
-    }
   }
 
   Future<void> _preloadNext(int nextIndex) async {
@@ -250,6 +210,11 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
     return file.path;
   }
 
+  Future<String> _getSilencePath() async {
+    _silencePath ??= await copyAssetToTemp(R.assetsAudio1secSilenceMp3);
+    return _silencePath!;
+  }
+
   Future<void> _startSurahSegment(
     int surahId,
     int fromVerse,
@@ -259,23 +224,25 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
     _entrySurahs = [];
     _entryVerses = [];
 
+    final reciter = state.currentReciter!;
     final filePath = await copyAssetToTemp(
-      'assets/images/png/${state.currentReciter!.id}.jpg',
+      'assets/images/png/${reciter.id}.jpg',
     );
 
+    final gapSeconds = _verseGap.inSeconds;
+    final silencePath = gapSeconds > 0 ? await _getSilencePath() : null;
+
     for (int v = fromVerse; v <= toVerse; v++) {
-      final reciter = state.currentReciter!;
       final localPath = await _getLocalAudioPath(surahId, v, reciter);
       final title = LanguageHelper.isArabic()
           ? "${getSurahNameArabic(surahId)} - ${getVerse(surahId, v)}"
           : "${getSurahName(surahId)} - ${getVerse(surahId, v)}";
-      final artist = LanguageHelper.isArabic()
-          ? reciter.nameAr
-          : reciter.nameEn;
+      final artist =
+          LanguageHelper.isArabic() ? reciter.nameAr : reciter.nameEn;
 
-      if (localPath != null) {
-        _sources.add(
-          AudioSource.file(
+      AudioSource? buildSource() {
+        if (localPath != null) {
+          return AudioSource.file(
             localPath,
             tag: MediaItem(
               id: localPath,
@@ -283,26 +250,47 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
               artist: artist,
               artUri: Uri.file(filePath),
             ),
-          ),
-        );
-      } else {
+          );
+        }
         final url = AudioUtils.getAudioUrl(reciter, surahId, v);
-        if (url == null) continue;
-        _sources.add(
-          AudioSource.uri(
-            Uri.parse(url),
-            tag: MediaItem(
-              id: url,
-              title: title,
-              artist: artist,
-              artUri: Uri.file(filePath),
-            ),
+        if (url == null) return null;
+        return AudioSource.uri(
+          Uri.parse(url),
+          tag: MediaItem(
+            id: url,
+            title: title,
+            artist: artist,
+            artUri: Uri.file(filePath),
           ),
         );
       }
 
-      _entrySurahs.add(surahId);
-      _entryVerses.add(v);
+      for (int r = 0; r < _verseRepeatCount; r++) {
+        final src = buildSource();
+        if (src == null) break;
+        _sources.add(src);
+        _entrySurahs.add(surahId);
+        _entryVerses.add(v);
+
+        final isLastEntry = v == toVerse && r == _verseRepeatCount - 1;
+        if (silencePath != null && !isLastEntry) {
+          for (int g = 0; g < gapSeconds; g++) {
+            _sources.add(
+              AudioSource.file(
+                silencePath,
+                tag: MediaItem(
+                  id: 'silence_${surahId}_${v}_${r}_$g',
+                  title: title,
+                  artist: artist,
+                  artUri: Uri.file(filePath),
+                ),
+              ),
+            );
+            _entrySurahs.add(surahId);
+            _entryVerses.add(v);
+          }
+        }
+      }
     }
 
     if (_sources.isEmpty) {
@@ -310,17 +298,22 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
       return;
     }
 
+    _sourceIndex = 0;
+
     emit(
       state.copyWith(
         currentSurahId: surahId,
         currentVerse: fromVerse,
         startVerse: fromVerse,
         totalVerses: toVerse,
+        isPlayerVisible: true,
       ),
     );
 
-    _verseRepeatRemaining = _verseRepeatCount - 1;
-    await _playSourceAtIndex(0);
+    await audioCubit.setAndPlayPlaylist(
+      _sources,
+      initialIndex: 0,
+    );
   }
 
   Future<void> playSingleVerse(
@@ -349,6 +342,8 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
     int rangeRepeat = 1,
     Duration gap = Duration.zero,
     int timerMinutes = 0,
+    int? repeatFromSurah,
+    int? repeatFromVerse,
   }) async {
     await stop();
     _isSequence = false;
@@ -356,8 +351,8 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
     _isRange = true;
     _targetEndSurah = endSurahId;
     _targetEndVerse = endVerse;
-    _rangeStartSurah = startSurahId;
-    _rangeStartVerse = startVerse;
+    _rangeStartSurah = repeatFromSurah ?? startSurahId;
+    _rangeStartVerse = repeatFromVerse ?? startVerse;
 
     setVerseRepeat(verseRepeat);
     setRangeRepeat(rangeRepeat);
@@ -384,13 +379,15 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
     int rangeRepeat = 1,
     Duration gap = Duration.zero,
     int timerMinutes = 0,
+    int? repeatFromSurah,
+    int? repeatFromVerse,
   }) async {
     await stop();
     _isSequence = true;
     _isFullQuran = fullQuran;
     _isRange = false;
-    _rangeStartSurah = surahId;
-    _rangeStartVerse = startVerse;
+    _rangeStartSurah = repeatFromSurah ?? surahId;
+    _rangeStartVerse = repeatFromVerse ?? startVerse;
 
     setVerseRepeat(verseRepeat);
     setRangeRepeat(rangeRepeat);
@@ -408,7 +405,6 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
 
     final savedSurah = state.currentSurahId!;
     final savedVerse = state.currentVerse!;
-    final savedTotal = state.totalVerses;
     final savedFullQuran = _isFullQuran;
     final savedSequence = _isSequence;
     final savedRange = _isRange;
@@ -417,6 +413,8 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
     final savedVerseRepeat = _verseRepeatCount;
     final savedRangeRepeat = _rangeRepeatCount;
     final savedGap = _verseGap;
+    final originalRangeStartSurah = _rangeStartSurah;
+    final originalRangeStartVerse = _rangeStartVerse;
 
     await stop();
     emit(state.copyWith(currentReciter: newReciter));
@@ -424,26 +422,30 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
     if (savedRange) {
       await playVerseRange(
         newReciter,
-        _rangeStartSurah ?? savedSurah,
-        _rangeStartVerse ?? savedVerse,
+        savedSurah,
+        savedVerse,
         savedTargetSurah!,
         savedTargetVerse!,
         verseRepeat: savedVerseRepeat,
         rangeRepeat: savedRangeRepeat,
         gap: savedGap,
         timerMinutes: 0,
+        repeatFromSurah: originalRangeStartSurah,
+        repeatFromVerse: originalRangeStartVerse,
       );
     } else if (savedSequence) {
       await playVerseSequence(
         newReciter,
-        _rangeStartSurah ?? savedSurah,
-        _rangeStartVerse ?? savedVerse,
-        savedTotal,
+        savedSurah,
+        savedVerse,
+        getVerseCount(savedSurah),
         fullQuran: savedFullQuran,
         verseRepeat: savedVerseRepeat,
         rangeRepeat: savedRangeRepeat,
         gap: savedGap,
         timerMinutes: 0,
+        repeatFromSurah: originalRangeStartSurah,
+        repeatFromVerse: originalRangeStartVerse,
       );
     } else {
       await playSingleVerse(newReciter, savedSurah, savedVerse);
@@ -459,27 +461,15 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
     final fileName = '${reciter.id}_${surahId}_$verse.mp3';
     final file = File('${dir.path}/$fileName');
 
-    if (await file.exists()) {
-      return file.path;
-    } else {
-      return null;
-    }
+    return await file.exists() ? file.path : null;
   }
 
-  Future<void> pause() async {
-    await audioCubit.player.pause();
-  }
-
-  Future<void> resume() async {
-    await audioCubit.player.play();
-  }
+  Future<void> pause() async => await audioCubit.player.pause();
+  Future<void> resume() async => await audioCubit.player.play();
 
   Future<void> stop() async {
     _isStopping = true;
-    _isWaitingGap = false;
-
     cancelTimer();
-
     await audioCubit.stop();
 
     _isSequence = false;
@@ -494,11 +484,9 @@ class QuranPlayerCubit extends Cubit<QuranPlayerState> {
     _entrySurahs = [];
     _entryVerses = [];
     _sourceIndex = 0;
-    _verseRepeatRemaining = 0;
     _rangeRepeatRemaining = 0;
 
-    _clearPreloadedFiles();
-
+    await _clearPreloadedFiles();
     emit(QuranPlayerState.initial());
 
     Future.microtask(() => _isStopping = false);

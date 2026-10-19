@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:qcf_quran_plus/qcf_quran_plus.dart';
+import 'package:talqeen/features/quran/presentation/services/cash_top_bar_data.dart';
 
 import '../../../../../const/resource.dart';
 import '../../../../../core/utls/functions/is_arabic.dart';
@@ -20,50 +20,60 @@ class QuranTopBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return ValueListenableBuilder<bool>(
+      valueListenable: QuranTopBarCache.ready,
+      builder: (context, isReady, _) {
+        if (!isReady) return const SizedBox(height: 40);
 
-    List pageData = getPageData(pageNumber);
-    int currentJuz = getJuzNumber(pageData[0]['surah'], pageData[0]['end']);
+        final data = QuranTopBarCache.get(pageNumber);
+        if (data == null) return const SizedBox(height: 40);
 
-    String surahName = LanguageHelper.isArabic()
-        ? "surah${(pageData[0]['surah']).toString().padLeft(3, '0')}"
-        : getSurahName(pageData[0]['surah']);
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final isArabic = LanguageHelper.isArabic();
+        final surahName =
+            isArabic ? data.surahNameArabic : data.surahNameEnglish;
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              surahName,
-              style: LanguageHelper.isArabic()
-                  ? AppStyles.regular18(context).copyWith(fontFamily: 'surahName', fontSize: 22)
-                  : AppStyles.bold16(context),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  surahName,
+                  style: isArabic
+                      ? AppStyles.regular18(context)
+                          .copyWith(fontFamily: 'surahName', fontSize: 22)
+                      : AppStyles.bold16(context),
+                ),
+                Text(
+                  "${S.of(context).juz} ${data.juz}",
+                  style: AppStyles.regular12(context)
+                      .copyWith(color: Theme.of(context).hintColor),
+                ),
+              ],
             ),
-            Text(
-              "${S.of(context).juz} $currentJuz",
-              style: AppStyles.regular12(context).copyWith(color: Theme.of(context).hintColor),
+            const Spacer(),
+            QuranPageCounterWidget(
+              pageNumber: pageNumber,
+              pageController: pageController,
+              data: data,
+            ),
+            const Spacer(),
+            SvgPicture.asset(
+              pageNumber % 2 == 0
+                  ? R.assetsImagesSvgPageLeftSvg
+                  : R.assetsImagesSvgPageRightSvg,
+              colorFilter: ColorFilter.mode(
+                isDark ? Colors.white : Colors.black,
+                BlendMode.srcIn,
+              ),
+              height: 32,
             ),
           ],
-        ),
-        const Spacer(),
-
-        QuranPageCounterWidget(
-          pageNumber: pageNumber,
-          pageController: pageController,
-        ),
-        const Spacer(),
-
-
-        SvgPicture.asset(
-          pageNumber % 2 == 0 ? R.assetsImagesSvgPageLeftSvg : R.assetsImagesSvgPageRightSvg,
-          colorFilter: ColorFilter.mode(isDark ? Colors.white : Colors.black, BlendMode.srcIn),
-          height: 32,
-        ),
-      ],
+        );
+      },
     );
   }
 }
@@ -71,133 +81,166 @@ class QuranTopBarWidget extends StatelessWidget {
 class QuranPageCounterWidget extends StatelessWidget {
   final int pageNumber;
   final PageController pageController;
+  final QuranTopBarData data;
 
   const QuranPageCounterWidget({
     super.key,
     required this.pageNumber,
     required this.pageController,
+    required this.data,
   });
 
   String _convertToArabicNumber(int number) {
     const arabicNumbers = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-    return number.toString().split('').map((d) =>
-    RegExp(r'[0-9]').hasMatch(d) ? arabicNumbers[int.parse(d)] : d).join();
+    return number
+        .toString()
+        .split('')
+        .map((d) => RegExp(r'[0-9]').hasMatch(d)
+            ? arabicNumbers[int.parse(d)]
+            : d)
+        .join();
+  }
+
+  String _getHizbText() {
+    if (!data.showHizbText) return '';
+    final isArabic = LanguageHelper.isArabic();
+    final hizbNumber = isArabic
+        ? _convertToArabicNumber(data.hizb)
+        : data.hizb.toString();
+
+    if (isArabic) {
+      switch (data.quarterInHizb) {
+        case 1:
+          return 'الحزب $hizbNumber';
+        case 2:
+          return 'ربع الحزب $hizbNumber';
+        case 3:
+          return 'نصف الحزب $hizbNumber';
+        case 4:
+          return 'ثلاثة أرباع الحزب $hizbNumber';
+      }
+    } else {
+      switch (data.quarterInHizb) {
+        case 1:
+          return 'Hizb $hizbNumber';
+        case 2:
+          return '1/4 Hizb $hizbNumber';
+        case 3:
+          return '1/2 Hizb $hizbNumber';
+        case 4:
+          return '3/4 Hizb $hizbNumber';
+      }
+    }
+    return '';
   }
 
   @override
   Widget build(BuildContext context) {
-    int quarterIndex = quarters.indexWhere((q) => getPageNumber(q['surah']!, q['ayah']!) == pageNumber);
-    final bool showHizbText = quarterIndex != -1;
-
-    int hizb = 0;
-    int quarterInHizb = 0;
-
-    if (showHizbText) {
-      int quarter = quarterIndex + 1;
-      hizb = ((quarter - 1) ~/ 4) + 1;
-      quarterInHizb = ((quarter - 1) % 4) + 1;
-    }
-
-    String getHizbText() {
-      if (!showHizbText) return "";
-      String hizbNumber = LanguageHelper.isArabic() ? _convertToArabicNumber(hizb) : hizb.toString();
-
-      if (LanguageHelper.isArabic()) {
-        if (quarterInHizb == 1) return "الحزب $hizbNumber";
-        if (quarterInHizb == 2) return "ربع الحزب $hizbNumber";
-        if (quarterInHizb == 3) return "نصف الحزب $hizbNumber";
-        if (quarterInHizb == 4) return "ثلاثة أرباع الحزب $hizbNumber";
-      } else {
-        if (quarterInHizb == 1) return "Hizb $hizbNumber";
-        if (quarterInHizb == 2) return "1/4 Hizb $hizbNumber";
-        if (quarterInHizb == 3) return "1/2 Hizb $hizbNumber";
-        if (quarterInHizb == 4) return "3/4 Hizb $hizbNumber";
-      }
-      return "";
-    }
-
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final textColor = isDark ? Colors.white : Colors.black87;
+    final isArabic = LanguageHelper.isArabic();
+    final showHizbText = data.showHizbText;
 
     return InkWell(
       onTap: () => _showGoToPageDialog(context),
       child: !showHizbText
           ? Stack(
-        alignment: Alignment.center,
-        children: [
-          Image.asset(
-            isDark ? R.assetsImagesPngMainpagenumNoInvertPng : R.assetsImagesPngMainpagenumNoPng,
-            fit: BoxFit.fill,
-            width: 60,
-            height: 25,
-          ),
-          Text(
-            LanguageHelper.isArabic() ? _convertToArabicNumber(pageNumber) : pageNumber.toString(),
-            style: AppStyles.regular14(context).copyWith(color: textColor),
-          ),
-        ],
-      )
+              alignment: Alignment.center,
+              children: [
+                Image.asset(
+                  isDark
+                      ? R.assetsImagesPngMainpagenumNoInvertPng
+                      : R.assetsImagesPngMainpagenumNoPng,
+                  fit: BoxFit.fill,
+                  width: 60,
+                  height: 25,
+                ),
+                Text(
+                  isArabic
+                      ? _convertToArabicNumber(pageNumber)
+                      : pageNumber.toString(),
+                  style: AppStyles.regular14(context)
+                      .copyWith(color: textColor),
+                ),
+              ],
+            )
           : SizedBox(
-        height: 30,
-        width: 150,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Image.asset(
-                isDark ? R.assetsImagesPngMainpagenumInvertPng : R.assetsImagesPngMainpagenumPng,
-                fit: BoxFit.fill,
-                width: 200,
-                height: 40
-            ),
-            Directionality(
-              textDirection: TextDirection.rtl,
-              child: Row(
+              height: 30,
+              width: 150,
+              child: Stack(
+                alignment: Alignment.center,
                 children: [
-                  const SizedBox(width: 8),
-                  Expanded(
-                      flex: 3,
-                      child: Center(
-                          child: FittedBox(
+                  Image.asset(
+                    isDark
+                        ? R.assetsImagesPngMainpagenumInvertPng
+                        : R.assetsImagesPngMainpagenumPng,
+                    fit: BoxFit.fill,
+                    width: 200,
+                    height: 40,
+                  ),
+                  Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: Row(
+                      children: [
+                        const SizedBox(width: 8),
+                        Expanded(
+                          flex: 3,
+                          child: Center(
+                            child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                LanguageHelper.isArabic() ? _convertToArabicNumber(pageNumber) : pageNumber.toString(),
-                                style: AppStyles.regular14(context).copyWith(color: textColor),
-                              )
-                          )
-                      )
-                  ),
-                  Expanded(
-                    flex: 7,
-                    child: Center(
-                      child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Directionality(
-                              textDirection: LanguageHelper.isArabic() ? TextDirection.rtl : TextDirection.ltr,
-                              child: Text(getHizbText(), style: AppStyles.regular12(context).copyWith(color: textColor))
-                          )
-                      ),
+                                isArabic
+                                    ? _convertToArabicNumber(pageNumber)
+                                    : pageNumber.toString(),
+                                style: AppStyles.regular14(context)
+                                    .copyWith(color: textColor),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 7,
+                          child: Center(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Directionality(
+                                textDirection: isArabic
+                                    ? TextDirection.rtl
+                                    : TextDirection.ltr,
+                                child: Text(
+                                  _getHizbText(),
+                                  style: AppStyles.regular12(context)
+                                      .copyWith(color: textColor),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 2),
+                      ],
                     ),
                   ),
-                  const SizedBox(width: 2),
                 ],
               ),
             ),
-          ],
-        ),
-      ),
     );
   }
 
   void _showGoToPageDialog(BuildContext context) {
-    final TextEditingController controller = TextEditingController();
+    final controller = TextEditingController();
     final formKey = GlobalKey<FormState>();
 
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Theme.of(context).cardColor,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        title: Text(S.of(context).goToPage, textAlign: TextAlign.center, style: AppStyles.medium20(context)),
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+        title: Text(
+          S.of(context).goToPage,
+          textAlign: TextAlign.center,
+          style: AppStyles.medium20(context),
+        ),
         content: Form(
           key: formKey,
           child: TextFormField(
@@ -207,23 +250,34 @@ class QuranPageCounterWidget extends StatelessWidget {
             textAlign: TextAlign.center,
             decoration: InputDecoration(
               hintText: S.of(context).enterPageNumber,
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+              border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10)),
             ),
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(3)],
+            inputFormatters: [
+              FilteringTextInputFormatter.digitsOnly,
+              LengthLimitingTextInputFormatter(3),
+            ],
             validator: (value) {
-              if (value == null || value.isEmpty) return S.of(context).invalidPage;
+              if (value == null || value.isEmpty) {
+                return S.of(context).invalidPage;
+              }
               final page = int.tryParse(value);
-              if (page == null || page < 1 || page > 604) return S.of(context).invalidPage;
+              if (page == null || page < 1 || page > 604) {
+                return S.of(context).invalidPage;
+              }
               return null;
             },
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(S.of(context).cancel)),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(S.of(context).cancel),
+          ),
           ElevatedButton(
             onPressed: () {
               if (formKey.currentState!.validate()) {
-                int targetPage = int.parse(controller.text);
+                final targetPage = int.parse(controller.text);
                 pageController.jumpToPage(targetPage - 1);
                 Navigator.pop(context);
               }

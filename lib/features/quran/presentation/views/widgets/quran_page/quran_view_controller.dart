@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:talqeen/const/resource.dart';
 import 'package:talqeen/core/utls/audio_state/audio_cubit.dart';
@@ -61,7 +62,7 @@ class QuranViewController {
   bool _showDesktopExitButton = false;
   bool _initialized = false;
   bool _listenersAttached = false;
-
+bool _isStartingRecitation = false;
   int? _recitingSurah;
   int? _lastRecitedAyah;
   bool isPlayerVisible = true;
@@ -91,7 +92,7 @@ class QuranViewController {
     _quranCubit.onWordMissed = () async {
       await context.read<AudioCubit>().playAudio(
         AudioSource.asset(
-          R.assetsAudioErrorSoundMp3,
+         Platform.isWindows ? R.assetsAudioErrorSoundWindowsMp3 : R.assetsAudioErrorSoundMp3,
           tag: MediaItem(id: 'quran_error_sound', title: 'Quran Error Sound'),
         ),
       );
@@ -174,33 +175,39 @@ class QuranViewController {
     refresh();
   }
 
-  void _onActiveAyahChanged() {
-    final active = _quranCubit.highlightingCtrl.activeAyah.value;
-    if (active == null || _recitingSurah == null) return;
+void _onActiveAyahChanged() {
+  final active = _quranCubit.highlightingCtrl.activeAyah.value;
 
-    if (_quranCubit.recitationEndVerse != null &&
-        active > _quranCubit.recitationEndVerse!) {
-      return;
-    }
+  if (active == null || _recitingSurah == null) return;
 
-    if (active != _lastRecitedAyah) {
-      _lastRecitedAyah = active;
-      refresh();
-    }
-
-    final targetPage = getPageNumber(_recitingSurah!, active);
-    if (!pageController.hasClients) return;
-
-    final currentPage = pageController.page?.round() ?? 0;
-    if (currentPage != targetPage - 1) {
-      pageController.animateToPage(
-        targetPage - 1,
-        duration: const Duration(milliseconds: 400),
-        curve: Curves.easeOutCubic,
-      );
-    }
+  if (_quranCubit.recitationEndVerse != null &&
+      active > _quranCubit.recitationEndVerse!) {
+    return;
   }
 
+  if (active != _lastRecitedAyah) {
+    _lastRecitedAyah = active;
+    refresh();
+  }
+
+  // أثناء بداية التسميع، لا تحرك الصفحة.
+  // الصفحة سيتم ضبطها مرة واحدة بعد تحديد startVerse.
+  if (_isStartingRecitation) return;
+
+  final targetPage = getPageNumber(_recitingSurah!, active);
+
+  if (!pageController.hasClients) return;
+
+  final currentPage = pageController.page?.round() ?? 0;
+
+  if (currentPage != targetPage - 1) {
+    pageController.animateToPage(
+      targetPage - 1,
+      duration: const Duration(milliseconds: 400),
+      curve: Curves.easeOutCubic,
+    );
+  }
+}
   void onPlayerStateChanged(QuranPlayerState state) {
     if (state.currentSurahId != null && state.currentVerse != null) {
       setPlayingHighlight(state.currentSurahId!, state.currentVerse!);
@@ -362,28 +369,34 @@ class QuranViewController {
             } catch (_) {}
 
             if (!context.mounted) return;
+_isStartingRecitation = true;
 
-            _lastRecitedAyah = startVerse;
-            isPlayerVisible = true;
-            refresh();
+try {
+  _lastRecitedAyah = startVerse;
+  isPlayerVisible = true;
+  refresh();
 
-            await _quranCubit.startRecitation(
-              surah: surahNumber,
-              startVerse: startVerse,
-              endVerse: endVerse,
-              isTajweed: isTajweed,
-              strictness: strictness,
-            );
+  await _quranCubit.startRecitation(
+    surah: surahNumber,
+    startVerse: startVerse,
+    endVerse: endVerse,
+    isTajweed: isTajweed,
+    strictness: strictness,
+  );
 
-            final targetPage = getPageNumber(surahNumber, startVerse);
-            if (!pageController.hasClients) return;
+  final targetPage = getPageNumber(surahNumber, startVerse);
 
-            await pageController.animateToPage(
-              targetPage - 1,
-              duration: const Duration(milliseconds: 400),
-              curve: Curves.easeInOut,
-            );
-          },
+  if (!pageController.hasClients) return;
+
+  await pageController.animateToPage(
+    targetPage - 1,
+    duration: const Duration(milliseconds: 400),
+    curve: Curves.easeInOut,
+  );
+} finally {
+  _isStartingRecitation = false;
+  }
+}
     );
   }
 

@@ -32,6 +32,7 @@ class _QuranViewState extends State<QuranView> with AyahHighlightMixin {
     _controller = QuranViewController(
       surahNumber: widget.surahNumber,
       pageNumber: widget.pageNumber,
+      
       verseNumber: widget.verseNumber,
       refresh: _refresh,
       setPlayingHighlight: setPlayingHighlight,

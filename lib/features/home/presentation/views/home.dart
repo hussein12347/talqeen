@@ -16,7 +16,6 @@ import 'package:qcf_quran_plus/qcf_quran_plus.dart';
 import '../../../../const/resource.dart';
 import '../../../../core/utls/functions/convert_to_arabic.dart';
 import '../../../../core/utls/functions/is_arabic.dart';
-import '../../../../core/utls/widgets/app_animations.dart';
 import '../../../../generated/l10n.dart';
 
 class HomeView extends StatefulWidget {
@@ -83,8 +82,6 @@ class _HomeViewState extends State<HomeView> {
                             ),
                           ),
                         ],
-                      ).animateSlideTopToNormal(
-                        duration: const Duration(milliseconds: 600),
                       ),
                 ),
                 const SliverToBoxAdapter(child: SizedBox(height: 25)),
@@ -220,9 +217,8 @@ class _HomeViewState extends State<HomeView> {
                                   ),
                                 ),
                               ),
-                            ).animateZoomInStart(
-                              duration: const Duration(milliseconds: 700),
-                            ),
+                            )
+
                       );
                     },
                   ),
@@ -239,9 +235,7 @@ class _HomeViewState extends State<HomeView> {
                         Tab(text: S.of(context).juz),
                         Tab(text: S.of(context).hizb),
                       ],
-                    ).animateDelayOnly(
-                      delay: const Duration(milliseconds: 300),
-                    ),
+                    )
                   ),
                 ),
               ];

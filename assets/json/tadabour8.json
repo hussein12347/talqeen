@@ -4491,7 +4491,7 @@
         {
             "id": 375,
             "sura_number": 2,
-            "page_number": 24,
+            "page_number": 23,
             "start_aya": 153,
             "end_aya": 154,
             "type": "وقفة",
@@ -12939,7 +12939,7 @@
         {
             "id": 1079,
             "sura_number": 3,
-            "page_number": null,
+            "page_number": 65,
             "start_aya": 117,
             "end_aya": 117,
             "type": "معاني",
@@ -23175,7 +23175,7 @@
         {
             "id": 1932,
             "sura_number": 55,
-            "page_number": 117,
+            "page_number": 533,
             "start_aya": 52,
             "end_aya": 52,
             "type": "وقفة",
@@ -27819,7 +27819,7 @@
         {
             "id": 2319,
             "sura_number": 6,
-            "page_number": 39,
+            "page_number": 139,
             "start_aya": 91,
             "end_aya": 91,
             "type": "معاني",
@@ -43275,7 +43275,7 @@
         {
             "id": 3607,
             "sura_number": 10,
-            "page_number": 214,
+            "page_number": 213,
             "start_aya": 42,
             "end_aya": 43,
             "type": "وقفة",
@@ -55695,7 +55695,7 @@
         {
             "id": 4642,
             "sura_number": 16,
-            "page_number": 270,
+            "page_number": 269,
             "start_aya": 24,
             "end_aya": 24,
             "type": "توجيه",
@@ -56223,7 +56223,7 @@
         {
             "id": 4686,
             "sura_number": 16,
-            "page_number": null,
+            "page_number": 272,
             "start_aya": 53,
             "end_aya": 53,
             "type": "معاني",
@@ -57123,7 +57123,7 @@
         {
             "id": 4761,
             "sura_number": 16,
-            "page_number": null,
+            "page_number": 276,
             "start_aya": 81,
             "end_aya": 81,
             "type": "معاني",
@@ -57135,7 +57135,7 @@
         {
             "id": 4762,
             "sura_number": 16,
-            "page_number": null,
+            "page_number": 276,
             "start_aya": 84,
             "end_aya": 84,
             "type": "معاني",
@@ -67863,7 +67863,7 @@
         {
             "id": 5656,
             "sura_number": 21,
-            "page_number": 323,
+            "page_number": 324,
             "start_aya": 29,
             "end_aya": 29,
             "type": "معاني",
@@ -105975,7 +105975,7 @@
         {
             "id": 8832,
             "sura_number": 43,
-            "page_number": 492,
+            "page_number": 491,
             "start_aya": 33,
             "end_aya": 35,
             "type": "وقفة",
@@ -116619,7 +116619,7 @@
         {
             "id": 9719,
             "sura_number": 56,
-            "page_number": 53,
+            "page_number": 536,
             "start_aya": 54,
             "end_aya": 55,
             "type": "توجيه",
@@ -122499,7 +122499,7 @@
         {
             "id": 10209,
             "sura_number": 66,
-            "page_number": 461,
+            "page_number": 561,
             "start_aya": 9,
             "end_aya": 9,
             "type": "وقفة",
@@ -122535,7 +122535,7 @@
         {
             "id": 10212,
             "sura_number": 66,
-            "page_number": 461,
+            "page_number": 561,
             "start_aya": 11,
             "end_aya": 11,
             "type": "وقفة",
@@ -124791,7 +124791,7 @@
         {
             "id": 10400,
             "sura_number": 70,
-            "page_number": 570,
+            "page_number": 569,
             "start_aya": 40,
             "end_aya": 40,
             "type": "توجيه",
@@ -124899,7 +124899,7 @@
         {
             "id": 10409,
             "sura_number": 71,
-            "page_number": 571,
+            "page_number": 570,
             "start_aya": 10,
             "end_aya": 11,
             "type": "وقفة",
@@ -125019,7 +125019,7 @@
         {
             "id": 10419,
             "sura_number": 71,
-            "page_number": 571,
+            "page_number": 570,
             "start_aya": 10,
             "end_aya": 12,
             "type": "توجيه",
@@ -125031,7 +125031,7 @@
         {
             "id": 10420,
             "sura_number": 71,
-            "page_number": 571,
+            "page_number": 570,
             "start_aya": 10,
             "end_aya": 10,
             "type": "توجيه",
@@ -128739,7 +128739,7 @@
         {
             "id": 10729,
             "sura_number": 80,
-            "page_number": 586,
+            "page_number": 585,
             "start_aya": 40,
             "end_aya": 42,
             "type": "وقفة",

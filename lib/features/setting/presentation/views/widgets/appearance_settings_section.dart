@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
+import 'package:talqeen/features/quran/presentation/manger/quran/quran_cubit.dart';
+import 'is_smooth_mode_section.dart';
 import '../../../../../core/utls/styles/app_styles.dart';
 import '../../../../../core/utls/theme_and_local/theme_and_local_cubit.dart';
 import '../../../../../generated/l10n.dart';
@@ -33,6 +34,12 @@ class AppearanceSettingsSection extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         IsTajweedMoodSection(),
+if (context.watch<QuranCubit>().isMushafMode)
+  const SizedBox(height: 24),
+if (context.watch<QuranCubit>().isMushafMode)
+
+const IsSmoothModeSection(),
+const SizedBox(height: 24),
         const SizedBox(height: 24),
         // Language
         SettingCard(

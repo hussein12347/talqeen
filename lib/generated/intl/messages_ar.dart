@@ -95,6 +95,8 @@ class MessageLookup extends MessageLookupByLibrary {
             MessageLookupByLibrary.simpleMessage("ادارة التحميلات"),
         "duration": MessageLookupByLibrary.simpleMessage("المدة"),
         "easy": MessageLookupByLibrary.simpleMessage("سهل"),
+        "enable_smooth_mode":
+            MessageLookupByLibrary.simpleMessage("تحميل الصفح بشكل تدريجي."),
         "enable_tajweed": MessageLookupByLibrary.simpleMessage("تفعيل التجويد"),
         "endMemorizationSession":
             MessageLookupByLibrary.simpleMessage("إنهاء حصة التسميع"),
@@ -303,6 +305,7 @@ class MessageLookup extends MessageLookupByLibrary {
         "skipped_word_desc": MessageLookupByLibrary.simpleMessage(
             "لقد قمت بتخطي هذه الكلمة أثناء التلاوة. استمع إليها وحاول نطقها مرة أخرى لتصحيحها."),
         "sleep_timer": MessageLookupByLibrary.simpleMessage("المؤقت التلقائي"),
+        "smooth_mode": MessageLookupByLibrary.simpleMessage("الوضع السلس"),
         "sound_too_long":
             MessageLookupByLibrary.simpleMessage("الصوت أطول من اللازم ↓"),
         "start": MessageLookupByLibrary.simpleMessage("بدء"),

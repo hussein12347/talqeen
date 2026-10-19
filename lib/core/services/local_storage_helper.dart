@@ -22,6 +22,7 @@ class LocalStorageHelper {
   static const double _defaultFontScale = 1.0;
 
   static const String _isReadingTajweedKey = 'is_reading_tajweed';
+  static const String _isSmoothKey = 'is_smooth';
 
   // ==========================================
   // Reading Tajweed Settings
@@ -33,12 +34,26 @@ class LocalStorageHelper {
     await prefs.setBool(_isReadingTajweedKey, isEnabled);
   }
 
+  /// Saves the user's preference for smooth reading.
+  static Future<void> saveIsSmooth(bool isEnabled) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_isSmoothKey, isEnabled);
+  }
+
   /// Retrieves the reading Tajweed preference.
   /// Returns `true` by default if not previously saved.
   static Future<bool> getIsReadingTajweed() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(_isReadingTajweedKey) ?? true;
   }
+
+  /// Retrieves the smooth reading preference.
+  /// Returns `true` by default if not previously saved.
+  static Future<bool> getIsSmooth() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_isSmoothKey) ?? false;
+  }
+
   // ==========================================
   // Font Scale Settings
   // ==========================================

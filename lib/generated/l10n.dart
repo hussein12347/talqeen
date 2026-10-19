@@ -2350,6 +2350,26 @@ class S {
     );
   }
 
+  /// `Smooth mode`
+  String get smooth_mode {
+    return Intl.message(
+      'Smooth mode',
+      name: 'smooth_mode',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loads the page lazily.`
+  String get enable_smooth_mode {
+    return Intl.message(
+      'Loads the page lazily.',
+      name: 'enable_smooth_mode',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Error Recording`
   String get error_recording {
     return Intl.message(

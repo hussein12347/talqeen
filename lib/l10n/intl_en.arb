@@ -231,5 +231,7 @@
   "choose_lesson_file": "Choose lesson file",
   "lesson_imported_successfully": "Lesson imported successfully",
   "lesson_import_failed": "Failed to import lesson, please check the file.",
+    "smooth_mode": "Smooth mode",
+  "enable_smooth_mode": "Loads the page lazily.",
   "error_recording": "Error Recording", "play_recording": "Play Recording", "recording_playback_failed": "Failed to play the recording"
 }

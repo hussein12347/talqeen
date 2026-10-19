@@ -6,7 +6,6 @@ import 'package:qcf_quran_plus/qcf_quran_plus.dart';
 import 'package:talqeen/features/quran/presentation/manger/quran/quran_cubit.dart';
 import 'package:talqeen/features/quran/presentation/views/widgets/quran_top_bar.dart';
 
-import '../../../../../../core/utls/widgets/app_animations.dart';
 
 class QuranPageBody extends StatelessWidget {
   final PageController pageController;
@@ -42,6 +41,7 @@ class QuranPageBody extends StatelessWidget {
           pageController: pageController,
           isDarkMode: isDarkMode,
           isTajweed: context.read<QuranCubit>().isReadingTajweed,
+          deferNewPages:  context.read<QuranCubit>().isSmooth,
           enableTwoPageLayout: !(Platform.isAndroid || Platform.isIOS),
           highlights: combinedHighlights,
           pageHeaderBuilder: (context, pageIndex) {
@@ -54,7 +54,7 @@ class QuranPageBody extends StatelessWidget {
           onWordTap: onWordTap,
           onLongPress: onLongPress,
           onPageChanged: onPageChanged,
-        ).animateDelayOnly(duration: const Duration(milliseconds: 600)),
+        )
       ),
     );
   }

@@ -173,7 +173,9 @@ class R {
   static const String assetsImagesSvgSettingSvg =
       'assets/images/svg/setting.svg';
   static const String assetsAudioErrorSoundMp3 = 'assets/audio/error_sound.mp3';
+  static const String assetsAudioErrorSoundWindowsMp3 = "assets/audio/error_sound_windows.mp3";
   static const String assetsAudioInfoMp3 = 'assets/audio/info.mp3';
+  static const String assetsAudio1secSilenceMp3 = 'assets/audio/1sec_silence.mp3';
   static const String assetsJsonTadabour8Json = 'assets/json/tadabour8.json';
 
   static const String assetsSvgsCursorSvg = 'assets/svgs/cursor.svg';

@@ -377,13 +377,18 @@ class _AddBookmarkSheetState extends State<AddBookmarkSheet> {
   }
 
   Future<void> _saveBookmark() async {
-    final isMemorizationSession = context
-        .read<QuranCubit>()
-        .isMemorizationSession;
+    final cubit = context.read<QuranCubit>();
+    final isMemorizationSession = cubit.isMemorizationSession;
 
+    if (_isRecording) {
+      await _stopRecording();
+      if (!mounted) return;
+    }
+
+    final recordedPath = _recordedPath;
     final note = _noteController.text.trim();
 
-    print('BOOKMARK RECORDE: $_recordedPath');
+    print('BOOKMARK RECORDE: $recordedPath');
 
     if (isMemorizationSession &&
         widget.wordIndex != null &&
@@ -393,7 +398,7 @@ class _AddBookmarkSheetState extends State<AddBookmarkSheet> {
         verseNumber: widget.verseNumber,
         wordIndex: widget.wordIndex!,
         color: _selectedColorValue,
-        recorde: _recordedPath,
+        recorde: recordedPath,
         wordText: widget.wordText!,
         errorsData: jsonEncode([
           {
@@ -412,9 +417,7 @@ class _AddBookmarkSheetState extends State<AddBookmarkSheet> {
 
       print('ERROR BOOKMARK MAP: ${errorBookmark.toMap()}');
 
-      context.read<QuranCubit>().addErrorBookmarkToMemorizationSession(
-        errorBookmark,
-      );
+      cubit.addErrorBookmarkToMemorizationSession(errorBookmark);
 
       if (mounted) {
         Navigator.pop(context);
@@ -426,7 +429,7 @@ class _AddBookmarkSheetState extends State<AddBookmarkSheet> {
     final bookmark = BookMarkModel(
       surahNumber: widget.surahNumber,
       verseNumber: widget.verseNumber,
-      recorde: _recordedPath,
+      recorde: recordedPath,
       note: note.isEmpty ? null : note,
       colorValue: _selectedColorValue,
     );
@@ -434,9 +437,9 @@ class _AddBookmarkSheetState extends State<AddBookmarkSheet> {
     print('BOOKMARK MAP: ${bookmark.toMap()}');
 
     if (isMemorizationSession) {
-      context.read<QuranCubit>().addBookmarkToMemorizationSession(bookmark);
+      cubit.addBookmarkToMemorizationSession(bookmark);
     } else {
-      context.read<QuranCubit>().addBookmark(bookmark);
+      cubit.addBookmark(bookmark);
     }
 
     if (mounted) {

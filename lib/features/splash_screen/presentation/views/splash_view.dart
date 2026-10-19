@@ -3,6 +3,7 @@ import 'package:talqeen/const/constant.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qcf_quran_plus/qcf_quran_plus.dart';
+import 'package:talqeen/features/quran/presentation/services/cash_top_bar_data.dart';
 
 import '../../../../generated/l10n.dart';
 import '../../../../core/utls/widgets/app_animations.dart';
@@ -20,6 +21,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+    QuranTopBarCache.initialize();
     _initializeFonts();
   }
 
@@ -177,7 +179,7 @@ class _SplashScreenState extends State<SplashScreen> {
                           ),
                           const SizedBox(height: 24),
                           Text(
-                            '${s.version} 1.0.0',
+                            '${s.version} 1.0.1',
                             style: TextStyle(
                               fontSize: 11,
                               letterSpacing: 0.5,

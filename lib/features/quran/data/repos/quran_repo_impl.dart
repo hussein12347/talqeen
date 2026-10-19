@@ -416,6 +416,12 @@ class QuranRepoImpl implements QuranRepo {
     return LocalStorageHelper.getIsReadingTajweed();
   }
 
+  
+  @override
+  Future<bool?> getIsSmooth() {
+    return LocalStorageHelper.getIsSmooth();
+  }
+
   @override
   Future<String?> getLastReciterId() {
     return LocalStorageHelper.getLastReciterId();
@@ -444,6 +450,11 @@ class QuranRepoImpl implements QuranRepo {
   @override
   Future<void> saveIsReadingTajweed(bool isTajweed) {
     return LocalStorageHelper.saveIsReadingTajweed(isTajweed);
+  }
+
+  @override
+  Future<void> saveIsSmooth(bool isSmooth) {
+    return LocalStorageHelper.saveIsSmooth(isSmooth);
   }
 
   @override

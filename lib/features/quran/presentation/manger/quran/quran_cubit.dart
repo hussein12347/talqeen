@@ -28,6 +28,7 @@ class QuranCubit extends Cubit<QuranState> {
   int? lastAyah;
   bool isMushafMode = true;
   bool isReadingTajweed = true;
+  bool isSmooth = false;
   List<BookMarkModel> bookmarks = [];
   List<ErrorBookmarkModel> errorBookmarks = [];
   List<BookMarkModel> memorizationSessionBookmarks = [];
@@ -63,6 +64,7 @@ class QuranCubit extends Cubit<QuranState> {
     lastAyah = await repo.getLastAyah();
     isMushafMode = await repo.getIsMushafMode() ?? true;
     isReadingTajweed = await repo.getIsReadingTajweed() ?? true;
+    isSmooth = await repo.getIsSmooth() ?? false;
 
     bookmarks = await repo.getAllBookmarks();
     errorBookmarks = await repo.getAllErrorBookmarks();
@@ -396,6 +398,12 @@ class QuranCubit extends Cubit<QuranState> {
   Future<void> toggleReadingTajweed(bool value) async {
     isReadingTajweed = value;
     await repo.saveIsReadingTajweed(value);
+    emit(QuranInitial());
+  }
+
+  Future<void> toggleIsSmooth(bool value) async {
+    isSmooth = value;
+    await repo.saveIsSmooth(value);
     emit(QuranInitial());
   }
 

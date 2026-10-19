@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:talqeen/const/resource.dart';
 import 'package:talqeen/core/utls/audio_state/audio_cubit.dart';
@@ -120,11 +121,12 @@ class QuranListController {
     _quranCubit.onWordMissed = () async {
       await context.read<AudioCubit>().playAudio(
         AudioSource.asset(
-          R.assetsAudioErrorSoundMp3,
+         Platform.isWindows ? R.assetsAudioErrorSoundWindowsMp3 : R.assetsAudioErrorSoundMp3,
           tag: MediaItem(id: 'quran_error_sound', title: 'Quran Error Sound'),
         ),
       );
     };
+
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!context.mounted) {

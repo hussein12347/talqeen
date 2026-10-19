@@ -15,9 +15,14 @@ class TadabourListWidget extends StatelessWidget {
   final List<TadabourModel> list;
   final int defaultSurahNumber;
   final int defaultAyaNumber;
-
   final bool isAyahOnly;
-  bool _isAyaMatch(TadabourModel item, int activeAya) {
+
+  bool _isAyaMatch(TadabourModel item, int activeSurah, int activeAya) {
+    final sura = item.suraNumber; 
+    if (sura != null && sura != activeSurah) {
+      return false;
+    }
+
     final start = item.startAya;
     final end = item.endAya;
     if (start != null && end != null) {
@@ -72,7 +77,7 @@ class TadabourListWidget extends StatelessWidget {
 
         bool isSelected = false;
         if (!isAyahOnly) {
-          isSelected = _isAyaMatch(item, defaultAyaNumber);
+          isSelected = _isAyaMatch(item, defaultSurahNumber, defaultAyaNumber);
         }
 
         return TadabourItemWidget(

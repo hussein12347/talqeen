@@ -20,7 +20,6 @@ class ImportLessonPage extends StatefulWidget {
 
 class _ImportLessonPageState extends State<ImportLessonPage> {
   bool _isImporting = false;
-  final bool _didAutoImport = false;
   bool? _lastResult;
 
   @override
@@ -135,7 +134,7 @@ class _ImportLessonPageState extends State<ImportLessonPage> {
     if (router.canPop()) {
       router.pop();
     } else {
-      router.go(kHomeRoute);
+      router.go(kSplashRoute);
     }
   }
 

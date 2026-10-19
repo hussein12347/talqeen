@@ -59,6 +59,7 @@ class QuranViewScreen extends StatelessWidget {
                             return QuranPageBody(
                               pageController: controller.pageController,
                               isDarkMode: isDark,
+                            
                               combinedHighlights: combinedHighlights,
                               wordHighlights: controller.wordHighlightBuilder
                                   .build(controller.quranCubit),

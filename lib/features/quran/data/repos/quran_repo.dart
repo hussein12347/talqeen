@@ -19,12 +19,15 @@ abstract class QuranRepo {
   Future<int?> getLastAyah();
   Future<bool?> getIsMushafMode();
   Future<bool?> getIsReadingTajweed();
+  Future<bool?> getIsSmooth();
+
   Future<String?> getLastReciterId();
   Future<void> saveLastPage(int page);
   Future<void> saveLastSurah(int surah);
   Future<void> saveLastAyah(int ayah);
   Future<void> saveIsMushafMode(bool isMushaf);
   Future<void> saveIsReadingTajweed(bool isTajweed);
+  Future<void> saveIsSmooth(bool isSmooth);
   Future<List<TadabourModel>> getTadabourByPage(int pageNumber);
   Future<String?> createLessonFile({
     required List<BookMarkModel> bookmarks,
